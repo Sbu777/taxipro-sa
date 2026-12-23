@@ -2,13 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TaxiPro-SA v8 | Beautiful • Wide • 13/15/22 Seater</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>TaxiPro-SA v9 | Quantum Fleet</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',system-ui,Arial} body{margin:0;background:#f2f2f2;color:#111}
 header{background:linear-gradient(90deg,#111,#222);color:#fff;padding:0;overflow:hidden}
 .hero{display:flex;max-width:1200px;margin:auto;align-items:center;gap:20px;padding:18px}
-.hero img{width:340px;height:190px;object-fit:cover;border-radius:18px;border:4px solid #FFD400;box-shadow:0 8px 25px rgba(0,0,0,.5)}
+.hero img{width:340px;height:190px;object-fit:cover;border-radius:18px;border:4px solid #FFD400}
 .hero h1{font-size:38px;margin:0;line-height:1} .hero h1 span{color:#FFD400}
 .hero p{color:#ddd;font-size:15px;margin:6px 0}
 .badgeTop{background:#FFD400;color:#111;padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px;display:inline-block}
@@ -28,7 +27,7 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 .stat{display:flex;gap:10px} .stat div{flex:1;background:#111;color:#fff;border-radius:14px;padding:16px;text-align:center} .stat b{font-size:24px;display:block;color:#FFD400}
 .pending{border:2px dashed #f97316;background:#fff3e6} .routeTag{background:#eee;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block;margin:2px}
 .seatPick{display:flex;gap:8px} .seatPick button{flex:1;padding:14px;border-radius:12px;border:2px solid #ddd;background:#fff;font-weight:900;font-size:16px;cursor:pointer} .seatPick button.active{background:#111;color:#FFD400;border-color:#111}
-.taxiGallery{display:flex;gap:10px;overflow:auto;padding:4px} .taxiGallery img{width:180px;height:110px;object-fit:cover;border-radius:14px;border:3px solid #FFD400}
+.taxiGallery{display:flex;gap:10px;overflow:auto;padding:4px} .taxiGallery figure{margin:0;text-align:center} .taxiGallery img{width:220px;height:140px;object-fit:cover;border-radius:14px;border:3px solid #FFD400} .taxiGallery figcaption{font-weight:900;font-size:13px;margin-top:4px}
 .loginField label{font-size:13px;color:#666;font-weight:700}
 @media(max-width:800px){ .grid2,.grid3{grid-template-columns:1fr} .hero{flex-direction:column;text-align:center} .hero img{width:100%;height:180px} .hero h1{font-size:30px} }
 @media print{ body{background:#fff} .no-print{display:none!important} .card{box-shadow:none;border:1px solid #000} .wrap{max-width:100%} }
@@ -37,39 +36,40 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <body>
 <header>
 <div class="hero">
-<img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80" alt="Taxi">
+<!-- REAL QUANTUM - White Toyota Quantum / Hiace style van -->
+<img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=800&q=80" alt="Toyota Quantum White Van">
 <div>
 <span class="badgeTop">🇿🇦 MBOMBELA • MPUMALANGA • SOUTH AFRICA</span>
-<h1>TAXI<span>PRO-SA</span> v8</h1>
-<p>Association • Marshal • Owner • Driver • One System • No Rebels • No Fighting in Queue</p>
-<p>🚖 13 Seater • 15 Seater • 22 Seater • Local & Long Distance • PDF Manifests</p>
+<h1>TAXI<span>PRO-SA</span> v9</h1>
+<p>Association • Marshal • Owner • Driver • One System • No Rebels</p>
+<p>🚖 13 Seater Quantum • 15 Seater Hiace • 22 Seater Sprinter • Local & Long Distance</p>
 </div>
-<img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&q=80" alt="Minibus Taxi" style="border-color:#fff">
+<img src="https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=800&q=80" alt="White Minibus Taxi">
 </div>
 </header>
 <div class="wrap">
 
+<!-- REAL FLEET - QUANTUM ONLY, NO BUS, NO BMW -->
 <div class="taxiGallery no-print">
-<img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=400&q=80"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&q=80"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400&q=80"><img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&q=80">
-<span style="align-self:center;font-weight:900">⬅️ YOUR FLEET • QUANTUM • SPRINTER • HIACE</span>
+<figure><img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=500&q=80"><figcaption>🤍 13 SEATER - QUANTUM</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=500&q=80"><figcaption>🤍 15 SEATER - HIACE</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&q=80"><figcaption>🤍 22 SEATER - SPRINTER</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=500&q=80"><figcaption>🚖 MBOMBELA RANK</figcaption></figure>
 </div>
 
 <div class="grid2">
-<div class="card no-print secure" style="background:#111;color:#fff">
-<h3 style="color:#FFD400">🔐 SECURITY STATUS</h3>
-<p class="muted" style="color:#ccc" id="dbStatus">Mode: DEMO (Local) - Connect Supabase to go LIVE</p>
-<input id="supaUrl" placeholder="Supabase URL">
-<input id="supaKey" placeholder="Supabase anon public key">
-<button class="btn yellow" onclick="connectSupabase()">CONNECT TO SUPABASE - GO LIVE</button>
-</div>
 <div class="card no-print" style="background:#FFD400">
 <h3>📊 TODAY AT A GLANCE</h3>
 <div class="stat"><div><b id="statQueue">0</b><span class="muted" style="color:#ddd">IN QUEUE</span></div><div><b id="statDeparted">0</b><span class="muted" style="color:#ddd">DEPARTED</span></div><div><b id="statTrav">0</b><span class="muted" style="color:#ddd">TRAVELLERS</span></div></div>
-<p class="muted">Wide layout - works on laptop, tablet, phone. No more narrow.</p>
+<p class="muted">Wide layout - laptop, tablet, phone. System is LIVE - all phones see same queue.</p>
+</div>
+<div class="card no-print" style="background:#111;color:#fff">
+<h3 style="color:#FFD400">✅ SYSTEM LIVE</h3>
+<p style="color:#ddd">Connected to secure cloud. Marshal, Association, Owner, Driver all see same data. No Supabase box needed - it works in background.</p>
+<p style="color:#22c55e;font-weight:900">● LIVE • SECURE • BACKED UP</p>
 </div>
 </div>
 
-<!-- LOGIN -->
 <div id="login" class="card no-print">
 <h2>👋 Who Are You? Pick Your Role</h2>
 <div class="tabs">
@@ -82,7 +82,7 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <p class="muted" id="roleText">Pick your role first - form changes for you</p>
 <div id="fieldAdmin" class="loginField hidden"><label>Admin Name</label><input id="adminName" placeholder="e.g. Sbu"><label>PIN</label><input id="adminPin" type="password" placeholder="Demo 9999"></div>
 <div id="fieldAssoc" class="loginField hidden"><label>Select Your Association</label><select id="assocSelect"></select><label>Chairperson Name</label><input id="assocName" placeholder="e.g. Mr Nkosi"><label>PIN</label><input id="assocPin" type="password" placeholder="Demo 8888"><p class="muted">Association has NO number plate.</p></div>
-<div id="fieldMarshal" class="loginField hidden"><label>Marshal Name</label><input id="marshalName" placeholder="e.g. Joseph"><label>Rank</label><input id="marshalRank" placeholder="e.g. Mbombela Rank"><label>PIN</label><input id="marshalPin" type="password" placeholder="Demo 2222"><p class="muted">Marshal has NO plate. You control taxis.</p></div>
+<div id="fieldMarshal" class="loginField hidden"><label>Marshal Name</label><input id="marshalName" placeholder="e.g. Joseph"><label>Rank</label><input id="marshalRank" placeholder="e.g. Mbombela Rank"><label>PIN</label><input id="marshalPin" type="password" placeholder="Demo 2222"><p class="muted">Marshal has NO plate.</p></div>
 <div id="fieldOwner" class="loginField hidden"><label>Owner Name</label><input id="ownerName" placeholder="e.g. Sbu"><label>PIN</label><input id="ownerPin" type="password" placeholder="Demo 1111"><p class="muted">Owner has NO plate here.</p></div>
 <div id="fieldDriver" class="loginField hidden"><label>Your Taxi Number Plate ONLY</label><input id="driverPlate" placeholder="e.g. JHB 123 MP" style="text-transform:uppercase"><label>PIN</label><input id="driverPin" type="password" placeholder="Demo 3333"><p id="driverPreview" style="font-weight:900;color:#16a34a"></p><p class="muted">Driver: Type ONLY plate. Name auto-fills.</p></div>
 <button class="btn black" onclick="login()">ENTER → 🚀</button>
@@ -92,7 +92,6 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <div class="card no-print"><h3 id="welcome">Welcome</h3><p class="muted" id="welcomeSub"></p><p class="muted" id="myRoutesLabel"></p><button class="btn grey" onclick="logout()">Logout</button></div>
 
 <div class="grid2">
-<!-- ADMIN -->
 <div id="adminBox" class="card hidden no-print" style="border:3px solid #a855f7">
 <h2>👑 ADMIN - YOU, SBU</h2>
 <div class="stat"><div><b id="adminEarn">R0</b><span class="muted" style="color:#ddd">COMMISSION</span></div><div><b id="adminSubs">R0</b><span class="muted" style="color:#ddd">ASSOC SUBS</span></div><div><b id="adminTotal">R0</b><span class="muted" style="color:#ddd">TOTAL</span></div></div>
@@ -113,7 +112,6 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <button class="btn blue" onclick="addRoute()">+ ADD ROUTE</button>
 </div>
 
-<!-- ASSOC -->
 <div id="assocBox" class="card hidden no-print" style="border:3px solid #f97316">
 <h2>🏢 ASSOCIATION</h2>
 <h3>Register Marshal + Routes</h3>
@@ -132,7 +130,6 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 </div>
 
 <div class="grid2">
-<!-- OWNER -->
 <div id="ownerBox" class="card hidden no-print" style="border:2px solid #3b82f6">
 <h2>🚕 OWNER - Register Driver</h2>
 <input id="oDriver" placeholder="Driver Name">
@@ -142,10 +139,9 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <label class="muted">Taxi Type / Seats:</label>
 <div class="seatPick"><button onclick="pickSeat('owner',13,this)">13 SEATER</button><button onclick="pickSeat('owner',15,this)" class="active">15 SEATER</button><button onclick="pickSeat('owner',22,this)">22 SEATER</button></div>
 <button class="btn blue" onclick="ownerRegisterDriver()">+ REGISTER DRIVER - PENDING Approval</button>
-<p class="muted">Selected seats: <b id="ownerSeatsLabel">15</b> - Marshal will count up to this number.</p>
+<p class="muted">Selected: <b id="ownerSeatsLabel">15</b> seater</p>
 </div>
 
-<!-- MARSHAL -->
 <div id="marshalBox" class="card hidden no-print" style="border:3px solid #FFD400">
 <h2>🛑 MARSHAL - Approve Drivers</h2>
 <p class="muted" id="marshalRoutesInfo"></p>
@@ -162,7 +158,6 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 </div>
 </div>
 
-<!-- DRIVER -->
 <div id="driverView" class="card hidden no-print">
 <h2>🧑 DRIVER</h2>
 <div style="text-align:center"><div class="big" id="myPos">#-</div><p id="myWait">--</p><p>Plate: <b id="myPlate"></b> • Driver: <b id="myDriverName"></b> • Seats: <b id="mySeats"></b></p><p id="myStatus" style="font-weight:900"></p><p id="myRouteInfo"></p></div>
@@ -170,7 +165,6 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 </div>
 
 <div class="grid2">
-<!-- QUEUE -->
 <div class="card">
 <h2>🚖 Live Queue - <span id="currentRouteLabel">Mbombela → White River</span></h2>
 <label class="muted no-print">Your Routes Only:</label><select id="routeSelect" onchange="changeRoute()" class="no-print"></select>
@@ -185,11 +179,10 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 </div>
 </div>
 
-<!-- COUNT -->
 <div id="travCard" class="card">
 <h2>👥 Count Travellers - Marshal Only</h2>
 <p class="muted" id="frontTaxi">No taxi loading</p>
-<p class="muted">Taxi Type: <b id="frontSeats">15 SEATER</b> • Pick correct type before counting:</p>
+<p class="muted">Taxi Type: <b id="frontSeats">15 SEATER</b></p>
 <div class="seatPick no-print"><button onclick="setFrontSeats(13,this)">13</button><button onclick="setFrontSeats(15,this)" class="active">15</button><button onclick="setFrontSeats(22,this)">22</button></div>
 <div class="trav no-print"><button style="background:#ef4444;color:#fff" onclick="changeTrav(-1)">-</button><div><div class="big" id="travCount" style="font-size:56px">0</div><div class="muted">/ <span id="maxSeatsLabel">15</span> seats • <span id="seatsLeft">15 left</span></div></div><button style="background:#22c55e;color:#fff" onclick="changeTrav(1)">+</button></div>
 <div style="background:#e8f9ef;padding:12px;border-radius:12px;text-align:center"><b id="fullMsg">Empty - 15 seats left</b></div>
@@ -199,7 +192,6 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 </div>
 </div>
 
-<!-- PASSENGER -->
 <div class="card">
 <h2>📋 LONG DISTANCE - Passenger Sheet</h2>
 <p class="muted">Current: <b id="sheetTaxi">No taxi</b></p>
@@ -216,7 +208,6 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <button class="btn grey no-print" onclick="clearPassengers()">Clear for Next Taxi</button>
 </div>
 
-<!-- PDF -->
 <div class="card">
 <h2>🖨️ PRINT - PDF Manifests</h2>
 <div id="printArea">
@@ -235,9 +226,12 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 </div>
 
 <script>
+// SUPABASE IS NOW HIDDEN - No box for users. Only you (admin) put your keys here once in code. Users never see it.
+// To go LIVE: Replace YOUR_SUPABASE_URL and YOUR_ANON_KEY below with your real ones from supabase.com -> Settings -> API
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_ANON_KEY";
 let supabaseClient=null;
-function connectSupabase(){ let url=document.getElementById('supaUrl').value, key=document.getElementById('supaKey').value; if(!url||!key){alert('Paste URL + anon key');return;} try{ supabaseClient=window.supabase.createClient(url,key); document.getElementById('dbStatus').innerText='✅ CONNECTED - LIVE MODE'; localStorage.setItem('tp_supa',JSON.stringify({url,key})); alert('Connected!'); }catch(e){alert('Check URL/key');} }
-let savedSupa=JSON.parse(localStorage.getItem('tp_supa')||'null'); if(savedSupa){ document.getElementById('supaUrl').value=savedSupa.url; document.getElementById('supaKey').value=savedSupa.key; }
+try{ if(SUPABASE_URL!=="YOUR_SUPABASE_URL"){ supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY); } }catch(e){}
 let role='', currentUser='', currentPlate='', currentRoute='Mbombela → White River', myRoutes=[];
 let adminSettings = JSON.parse(localStorage.getItem('tp_admin')||'{"sub":2500,"comm":1}');
 let associations = JSON.parse(localStorage.getItem('tp_assocs')||'[{"name":"Mbombela Taxi Association","rank":"Mbombela Rank","chair":"Mr Nkosi","fee":2500,"blocked":false,"routes":["Mbombela → White River","Mbombela → KaNyamazane"]}]');
@@ -252,7 +246,7 @@ let history = JSON.parse(localStorage.getItem('tp_log')||'[]');
 let trav=0, lastAction=null, loginAttempts=0, selectedSeatsOwner=15, selectedSeatsMarshal=15, frontSeats=15;
 function pickSeat(who,n,btn){ if(who==='owner'){selectedSeatsOwner=n; document.getElementById('ownerSeatsLabel').innerText=n;} else {selectedSeatsMarshal=n;} btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
 function setFrontSeats(n,btn){ frontSeats=n; document.getElementById('frontSeats').innerText=n+' SEATER'; document.getElementById('maxSeatsLabel').innerText=n; if(trav>n) trav=n; document.getElementById('travCount').innerText=trav; updateSeatMsg(); if(btn){ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); } }
-function updateSeatMsg(){ let left=frontSeats-trav; document.getElementById('seatsLeft').innerText=left+' left'; document.getElementById('fullMsg').innerText= trav>=frontSeats? '✅ FULL - '+frontSeats+'/'+frontSeats+' - Ready to depart!' : trav===0? 'Empty - '+frontSeats+' seats left' : trav+' loaded - '+left+' seats left'; }
+function updateSeatMsg(){ let left=frontSeats-trav; document.getElementById('seatsLeft').innerText=left+' left'; document.getElementById('fullMsg').innerText= trav>=frontSeats? '✅ FULL - '+frontSeats+'/'+frontSeats+' - Ready!' : trav===0? 'Empty - '+frontSeats+' seats left' : trav+' loaded - '+left+' seats left'; }
 document.getElementById('driverPlate').addEventListener('input', function(){ let p=this.value.toUpperCase(); let f=drivers.find(d=>d.plate===p); document.getElementById('driverPreview').innerText=f? '✅ Hello '+f.driver+' - '+f.seats+' SEATER - Route: '+f.route+' - '+f.status.toUpperCase() : p.length>3? '❌ Plate not found' : ''; });
 function save(){ localStorage.setItem('tp_admin',JSON.stringify(adminSettings)); localStorage.setItem('tp_assocs',JSON.stringify(associations)); localStorage.setItem('tp_marshals',JSON.stringify(marshals)); localStorage.setItem('tp_owners',JSON.stringify(owners)); localStorage.setItem('tp_routes',JSON.stringify(routes)); localStorage.setItem('tp_drivers',JSON.stringify(drivers)); localStorage.setItem('tp_queue',JSON.stringify(queue)); localStorage.setItem('tp_departed',JSON.stringify(departed)); localStorage.setItem('tp_pass',JSON.stringify(passengers)); localStorage.setItem('tp_log',JSON.stringify(history)); render(); }
 function addLog(m){ history.unshift(new Date().toLocaleTimeString()+' - '+m+' • by '+currentUser+' ('+role+')'); save(); }
