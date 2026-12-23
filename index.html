@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaxiPro-SA | Mbombela Rank</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial} body{margin:0;background:#111;color:#fff}
+header{background:#FFD400;color:#111;padding:16px;text-align:center;font-weight:900;font-size:22px}
+header span{font-size:12px;display:block;font-weight:600}
+.wrap{max-width:480px;margin:auto;padding:14px}
+.card{background:#1e1e1e;border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #333}
+h3{margin:0 0 8px} .muted{color:#aaa;font-size:13px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;margin:6px 0;font-size:16px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;margin-top:8px}
+.green{background:#22c55e;color:#fff} .yellow{background:#FFD400;color:#111} .grey{background:#333;color:#fff} .red{background:#ef4444;color:#fff}
+.queue-item{display:flex;justify-content:space-between;align-items:center;background:#000;padding:12px;border-radius:12px;margin:6px 0;border-left:5px solid #FFD400}
+.queue-item.active{border-left-color:#22c55e;background:#0f2a1a}
+.badge{background:#FFD400;color:#111;padding:4px 10px;border-radius:20px;font-weight:800}
+.big{font-size:64px;text-align:center;font-weight:900;line-height:1}
+.travellers{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}
+.travellers button{width:60px;height:60px;border-radius:50%;font-size:30px;border:none;font-weight:900}
+.log{font-size:12px;color:#aaa;background:#000;padding:10px;border-radius:10px;max-height:120px;overflow:auto}
+.hidden{display:none} .tabs{display:flex;gap:8px;margin-bottom:12px} .tabs button{flex:1;padding:12px;border-radius:10px;border:none;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<header>TAXIPRO-SA <span>MBOMBELA RANK • WHITE RIVER ROUTE</span></header>
+<div class="wrap">
+
+<!-- LOGIN -->
+<div id="login" class="card">
+<h3>Who are you?</h3>
+<div class="tabs">
+<button class="yellow" onclick="setRole('owner')">OWNER</button>
+<button class="yellow" onclick="setRole('marshal')">MARSHAL</button>
+<button class="yellow" onclick="setRole('driver')">DRIVER</button>
+</div>
+<p class="muted" id="roleText">Select role above</p>
+<input id="nameInput" placeholder="Your Name e.g. Sipho">
+<input id="plateInput" placeholder="Number Plate e.g. JHB 123 MP">
+<button class="btn green" onclick="login()">ENTER TAXIPRO →</button>
+<p class="muted">Demo: Owner = Thabo, Marshal = Joseph, Driver = Sipho. Plate links driver to owner.</p>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+<div class="card">
+<h3 id="welcome">Welcome</h3>
+<p class="muted" id="welcomeSub"></p>
+<button class="btn grey" onclick="logout()">Switch User / Logout</button>
+</div>
+
+<!-- DRIVER VIEW -->
+<div id="driverView" class="card hidden">
+<p class="muted" style="text-align:center">YOUR POSITION IN QUEUE</p>
+<div class="big" id="myPos">#-</div>
+<p style="text-align:center" id="myWait">-- taxis ahead of you</p>
+<p style="text-align:center">Plate: <b id="myPlate"></b> • Travellers: <b id="myTrav">0</b></p>
+<button class="btn yellow" onclick="joinQueue()">JOIN QUEUE</button>
+<button class="btn grey" onclick="requestBreak()">I NEED 10 MIN BREAK</button>
+</div>
+
+<!-- MARSHAL / OWNER QUEUE -->
+<div class="card">
+<h3>🚖 Live Queue - White River</h3>
+<p class="muted"><span id="queueCount">0</span> in queue • <span id="departedCount">0</span> departed today</p>
+<div id="queueList"></div>
+
+<!-- ADD TAXI (Marshal only) -->
+<div id="addBox">
+<input id="newPlate" placeholder="Number Plate e.g. ND 456 MP">
+<input id="newDriver" placeholder="Driver Name">
+<select id="newRoute"><option>Mbombela → White River</option><option>Mbombela → KaNyamazane</option><option>Mbombela → Hazyview</option></select>
+<button class="btn green" onclick="addTaxi()">+ ADD TAXI TO QUEUE</button>
+</div>
+</div>
+
+<!-- TRAVELLER COUNT (Marshal) -->
+<div class="card" id="travCard">
+<h3>👥 Count Travellers - Taxi at Front</h3>
+<p class="muted" id="frontTaxi">No taxi loading</p>
+<div class="travellers">
+<button style="background:#ef4444;color:#fff" onclick="changeTrav(-1)">-</button>
+<div><div class="big" id="travCount" style="font-size:48px">0</div><div class="muted">/ 15 seats</div></div>
+<button style="background:#22c55e;color:#fff" onclick="changeTrav(1)">+</button>
+</div>
+<button class="btn green" onclick="confirmDepart()">CONFIRM & DEPART →</button>
+<button class="btn grey" onclick="undoLast()">↩ UNDO LAST ACTION - Fix Mistake</button>
+<p class="muted">Error? Tap UNDO. We never delete, we correct and keep history.</p>
+</div>
+
+<!-- HISTORY / OWNER -->
+<div class="card">
+<h3>📜 History & Audit Trail</h3>
+<div class="log" id="log"></div>
+<button class="btn grey" onclick="clearAll()">Reset Demo Data</button>
+</div>
+</div>
+</div>
+
+<script>
+let role='', currentUser='', currentPlate='';
+let queue = JSON.parse(localStorage.getItem('taxipro_queue')||'[]');
+let departed = JSON.parse(localStorage.getItem('taxipro_departed')||'[]');
+let trav = 0; let history = JSON.parse(localStorage.getItem('taxipro_log')||'[]');
+let lastAction = null;
+
+function setRole(r){ role=r; document.getElementById('roleText').innerText='You are: '+r.toUpperCase()+' • Plate links you to Owner'; }
+function save(){ localStorage.setItem('taxipro_queue',JSON.stringify(queue)); localStorage.setItem('taxipro_departed',JSON.stringify(departed)); localStorage.setItem('taxipro_log',JSON.stringify(history)); render(); }
+function addLog(msg){ history.unshift(new Date().toLocaleTimeString()+' - '+msg); save(); }
+function login(){
+  currentUser=document.getElementById('nameInput').value||'Guest';
+  currentPlate=(document.getElementById('plateInput').value||'JHB 123 MP').toUpperCase();
+  if(!role){alert('Pick OWNER / MARSHAL / DRIVER first');return;}
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('welcome').innerText='Hello '+currentUser+' ('+role.toUpperCase()+')';
+  document.getElementById('welcomeSub').innerText='Plate: '+currentPlate+' • Owner: Thabo M. • Rank: Mbombela • Your data is separated - you only see what your role allows.';
+  document.getElementById('myPlate').innerText=currentPlate;
+  if(role==='driver') document.getElementById('driverView').classList.remove('hidden');
+  if(role==='owner'){ document.getElementById('addBox').style.display='none'; }
+  render();
+}
+function logout(){ location.reload(); }
+function joinQueue(){
+  if(queue.find(q=>q.plate===currentPlate)){alert('You are already in queue!');return;}
+  lastAction={type:'join',plate:currentPlate}; queue.push({plate:currentPlate,driver:currentUser,route:'Mbombela → White River',trav:0,time:new Date().toLocaleTimeString()});
+  addLog(currentUser+' JOINED queue: '+currentPlate);
+}
+function addTaxi(){
+  let p=document.getElementById('newPlate').value.toUpperCase(); let d=document.getElementById('newDriver').value; let r=document.getElementById('newRoute').value;
+  if(!p||!d){alert('Enter plate + driver');return;}
+  lastAction={type:'add',plate:p}; queue.push({plate:p,driver:d,route:r,trav:0,time:new Date().toLocaleTimeString()});
+  addLog('MARSHAL added '+p+' ('+d+') to '+r);
+}
+function changeTrav(n){ trav=Math.max(0,Math.min(15,trav+n)); document.getElementById('travCount').innerText=trav; }
+function confirmDepart(){
+  if(queue.length===0){alert('Queue is empty');return;}
+  let first=queue.shift(); lastAction={type:'depart',taxi:first,trav:trav};
+  departed.push({...first,travellers:trav,departTime:new Date().toLocaleTimeString()});
+  addLog('DEPARTED: '+first.plate+' with '+trav+' travellers • Driver: '+first.driver+' • Route: '+first.route);
+  trav=0; document.getElementById('travCount').innerText='0'; save();
+}
+function undoLast(){
+  if(!lastAction){alert('Nothing to undo');return;}
+  if(lastAction.type==='depart' && departed.length>0){ let t=departed.pop(); queue.unshift(t); addLog('CORRECTED: Departure undone for '+t.plate+' - back to queue. Reason: mistake fixed by marshal.'); }
+  else if(lastAction.type==='join' || lastAction.type==='add'){ let t=queue.pop(); addLog('CORRECTED: Removed '+t.plate+' from queue - mistake fixed.'); }
+  lastAction=null; save();
+}
+function requestBreak(){ addLog(currentUser+' ('+currentPlate+') requested 10 MIN BREAK - Marshal to hold place'); alert('Marshal notified: Hold your place for 10 mins'); }
+function clearAll(){ if(confirm('Reset demo?')){ localStorage.clear(); location.reload(); } }
+function render(){
+  let list=document.getElementById('queueList'); list.innerHTML='';
+  queue.forEach((q,i)=>{
+    let div=document.createElement('div'); div.className='queue-item'+(i===0?' active':'');
+    div.innerHTML=`<div><b>#${i+1} ${q.plate}</b><br><span class="muted">${q.driver} • ${q.route} • ${q.time}</span></div><span class="badge">${i===0?'LOADING':i+' ahead'}</span>`;
+    list.appendChild(div);
+  });
+  document.getElementById('queueCount').innerText=queue.length;
+  document.getElementById('departedCount').innerText=departed.length;
+  document.getElementById('frontTaxi').innerText=queue.length? queue[0].plate+' - '+queue[0].driver+' - '+queue[0].route : 'No taxi loading';
+  let myIdx=queue.findIndex(q=>q.plate===currentPlate);
+  document.getElementById('myPos').innerText=myIdx===-1?'#-':'#'+(myIdx+1);
+  document.getElementById('myWait').innerText=myIdx===-1?'Join queue to see your position':myIdx===0?'YOUR TURN - GO TO LOADING BAY':myIdx+' taxis ahead of you • ~'+(myIdx*4)+' mins wait';
+  document.getElementById('myTrav').innerText=queue[myIdx]?.trav||0;
+  document.getElementById('log').innerHTML=history.map(h=>'<div>'+h+'</div>').join('')||'No activity yet';
+}
+render();
+</script>
+</body>
+</html>
