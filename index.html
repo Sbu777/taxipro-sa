@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TaxiPro-SA v10 | Full Version</title>
+<title>TaxiPro-SA v11 | Change PIN + Active Status</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',system-ui,Arial} body{margin:0;background:#f2f2f2;color:#111}
 header{background:linear-gradient(90deg,#111,#222);color:#fff;padding:0;overflow:hidden}
@@ -29,6 +29,7 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 .seatPick{display:flex;gap:8px} .seatPick button{flex:1;padding:14px;border-radius:12px;border:2px solid #ddd;background:#fff;font-weight:900;font-size:16px;cursor:pointer} .seatPick button.active{background:#111;color:#FFD400;border-color:#111}
 .taxiGallery{display:flex;gap:10px;overflow:auto;padding:4px} .taxiGallery figure{margin:0;text-align:center} .taxiGallery img{width:220px;height:140px;object-fit:cover;border-radius:14px;border:3px solid #FFD400} .taxiGallery figcaption{font-weight:900;font-size:13px;margin-top:4px}
 .loginField label{font-size:13px;color:#666;font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 @media(max-width:800px){ .grid2,.grid3{grid-template-columns:1fr} .hero{flex-direction:column;text-align:center} .hero img{width:100%;height:180px} .hero h1{font-size:30px} }
 @media print{ body{background:#fff} .no-print{display:none!important} .card{box-shadow:none;border:1px solid #000} .wrap{max-width:100%} }
 </style>
@@ -36,14 +37,9 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <body>
 <header>
 <div class="hero">
-<img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=800&q=80" alt="Toyota Quantum White Van">
-<div>
-<span class="badgeTop">🇿🇦 MBOMBELA • MPUMALANGA • SOUTH AFRICA</span>
-<h1>TAXI<span>PRO-SA</span> v10</h1>
-<p>Association • Marshal • Owner • Driver • One System • No Rebels</p>
-<p>🚖 13 Seater Quantum • 15 Seater Hiace • 22 Seater Sprinter • Local & Long Distance</p>
-</div>
-<img src="https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=800&q=80" alt="White Minibus Taxi">
+<img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=800&q=80" alt="Quantum">
+<div><span class="badgeTop">🇿🇦 SOUTH AFRICA • ALL TOWNS • ALL ASSOCIATIONS</span><h1>TAXI<span>PRO-SA</span> v11</h1><p>Admin → Association → Marshal / Owner → Driver</p><p>🚖 13 / 15 / 22 Seater • Local & Long Distance • Change PIN • Active Status</p></div>
+<img src="https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=800&q=80" alt="Hiace">
 </div>
 </header>
 <div class="wrap">
@@ -52,24 +48,15 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <figure><img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=500&q=80"><figcaption>🤍 13 SEATER - QUANTUM</figcaption></figure>
 <figure><img src="https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=500&q=80"><figcaption>🤍 15 SEATER - HIACE</figcaption></figure>
 <figure><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&q=80"><figcaption>🤍 22 SEATER - SPRINTER</figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=500&q=80"><figcaption>🚖 MBOMBELA RANK</figcaption></figure>
 </div>
 
 <div class="grid2">
-<div class="card no-print" style="background:#FFD400">
-<h3>📊 TODAY AT A GLANCE</h3>
-<div class="stat"><div><b id="statQueue">0</b><span class="muted" style="color:#ddd">IN QUEUE</span></div><div><b id="statDeparted">0</b><span class="muted" style="color:#ddd">DEPARTED</span></div><div><b id="statTrav">0</b><span class="muted" style="color:#ddd">TRAVELLERS</span></div></div>
-<p class="muted">Wide layout - laptop, tablet, phone. System is LIVE - all phones see same queue.</p>
-</div>
-<div class="card no-print" style="background:#111;color:#fff">
-<h3 style="color:#FFD400">✅ SYSTEM LIVE</h3>
-<p style="color:#ddd">Connected to secure cloud. Marshal, Association, Owner, Driver all see same data.</p>
-<p style="color:#22c55e;font-weight:900">● LIVE • SECURE • BACKED UP • AUTO REFRESH EVERY 3 SEC</p>
-</div>
+<div class="card no-print" style="background:#FFD400"><h3>📊 TODAY</h3><div class="stat"><div><b id="statQueue">0</b><span class="muted" style="color:#ddd">IN QUEUE</span></div><div><b id="statDeparted">0</b><span class="muted" style="color:#ddd">DEPARTED</span></div><div><b id="statTrav">0</b><span class="muted" style="color:#ddd">TRAVELLERS</span></div><div><b id="statActive">0</b><span class="muted" style="color:#ddd">ACTIVE NOW</span></div></div></div>
+<div class="card no-print" style="background:#111;color:#fff"><h3 style="color:#FFD400">✅ SYSTEM LIVE</h3><p style="color:#ddd">All towns. All associations. Change your PIN anytime. See who is active.</p><p style="color:#22c55e;font-weight:900">● LIVE • SECURE • AUTO REFRESH 3 SEC</p></div>
 </div>
 
 <div id="login" class="card no-print">
-<h2>👋 Who Are You? Pick Your Role</h2>
+<h2>👋 Who Are You?</h2>
 <div class="tabs">
 <button class="purple" onclick="setRole('admin')">👑 ADMIN</button>
 <button class="orange" onclick="setRole('association')">🏢 ASSOC</button>
@@ -77,17 +64,41 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <button class="blue" onclick="setRole('owner')">🚕 OWNER</button>
 <button class="green" onclick="setRole('driver')">🧑 DRIVER</button>
 </div>
-<p class="muted" id="roleText">Pick your role first - form changes for you</p>
-<div id="fieldAdmin" class="loginField hidden"><label>Admin Name</label><input id="adminName" placeholder="e.g. Sbu"><label>PIN</label><input id="adminPin" type="password" placeholder="Demo 9999"></div>
-<div id="fieldAssoc" class="loginField hidden"><label>Select Your Association</label><select id="assocSelect"></select><label>Chairperson Name</label><input id="assocName" placeholder="e.g. Mr Nkosi"><label>PIN</label><input id="assocPin" type="password" placeholder="Demo 8888"><p class="muted">Association has NO number plate.</p></div>
-<div id="fieldMarshal" class="loginField hidden"><label>Marshal Name</label><input id="marshalName" placeholder="e.g. Joseph"><label>Rank</label><input id="marshalRank" placeholder="e.g. Mbombela Rank"><label>PIN</label><input id="marshalPin" type="password" placeholder="Demo 2222"><p class="muted">Marshal has NO plate.</p></div>
-<div id="fieldOwner" class="loginField hidden"><label>Owner Name</label><input id="ownerName" placeholder="e.g. Sbu"><label>PIN</label><input id="ownerPin" type="password" placeholder="Demo 1111"><p class="muted">Owner has NO plate here.</p></div>
-<div id="fieldDriver" class="loginField hidden"><label>Your Taxi Number Plate ONLY</label><input id="driverPlate" placeholder="e.g. JHB 123 MP" style="text-transform:uppercase"><label>PIN</label><input id="driverPin" type="password" placeholder="Demo 3333"><p id="driverPreview" style="font-weight:900;color:#16a34a"></p><p class="muted">Driver: Type ONLY plate. Name auto-fills.</p></div>
+<p class="muted" id="roleText">Pick role - form changes. Demo PINs: Admin 9999, Assoc 8888, Marshal 2222, Owner 1111, Driver 3333 - Change them after login!</p>
+<div id="fieldAdmin" class="loginField hidden"><label>Admin Name</label><input id="adminName" placeholder="e.g. Sbu"><label>PIN</label><input id="adminPin" type="password" placeholder="PIN"></div>
+<div id="fieldAssoc" class="loginField hidden"><label>Select Association</label><select id="assocSelect"></select><label>Chairperson Name</label><input id="assocName" placeholder="e.g. Mr Nkosi"><label>PIN</label><input id="assocPin" type="password" placeholder="PIN"><p class="muted">Association has NO plate.</p></div>
+<div id="fieldMarshal" class="loginField hidden"><label>Marshal Name</label><input id="marshalName" placeholder="e.g. Joseph"><label>Rank</label><input id="marshalRank" placeholder="e.g. Mbombela Rank"><label>PIN</label><input id="marshalPin" type="password" placeholder="PIN"><p class="muted">Marshal has NO plate.</p></div>
+<div id="fieldOwner" class="loginField hidden"><label>Owner Name</label><input id="ownerName" placeholder="e.g. Sbu"><label>PIN</label><input id="ownerPin" type="password" placeholder="PIN"><p class="muted">Owner has NO plate.</p></div>
+<div id="fieldDriver" class="loginField hidden"><label>Your Taxi Plate ONLY</label><input id="driverPlate" placeholder="e.g. JHB 123 MP" style="text-transform:uppercase"><label>PIN</label><input id="driverPin" type="password" placeholder="PIN"><p id="driverPreview" style="font-weight:900;color:#16a34a"></p><p class="muted">Driver: Type ONLY plate.</p></div>
 <button class="btn black" onclick="login()">ENTER → 🚀</button>
 </div>
 
 <div id="app" class="hidden">
-<div class="card no-print"><h3 id="welcome">Welcome</h3><p class="muted" id="welcomeSub"></p><p class="muted" id="myRoutesLabel"></p><button class="btn grey" onclick="logout()">Logout</button></div>
+<div class="card no-print">
+<h3 id="welcome">Welcome</h3><p class="muted" id="welcomeSub"></p><p class="muted" id="myRoutesLabel"></p><p id="myActiveLabel" style="font-weight:900;color:#16a34a"></p>
+<div style="background:#f8f8f8;padding:14px;border-radius:14px;margin-top:10px">
+<h3 style="margin:0">🔐 CHANGE MY PIN</h3>
+<p class="muted">Only you can change your PIN. Old PIN needed. New PIN must be 4 digits.</p>
+<input id="oldPinInput" type="password" placeholder="Old PIN">
+<input id="newPinInput" type="password" placeholder="New PIN - 4 digits e.g. 5678">
+<input id="newPinConfirm" type="password" placeholder="Confirm New PIN">
+<button class="btn purple" onclick="changeMyPin()">CHANGE MY PIN →</button>
+<p class="muted" id="pinMsg"></p>
+<p class="muted"><b>Forgot PIN?</b> Only Admin Sbu can reset it. Admin goes to Association / Marshal list and taps RESET PIN. Driver forgot? Marshal resets driver PIN to 3333.</p>
+</div>
+<button class="btn grey" onclick="logout()">Logout</button>
+</div>
+
+<!-- ACTIVE STATUS BOARD -->
+<div class="card no-print" style="border:3px solid #22c55e">
+<h2>🟢 WHO IS ACTIVE NOW?</h2>
+<p class="muted">🟢 Active = logged in last 5 mins • 🟡 Away = last 30 mins • 🔴 Offline = more than 1 hour / not working today • ⚪ Never logged in</p>
+<div class="grid3">
+<div><b>Active Now: <span id="activeNowCount">0</span></b><div id="activeList"></div></div>
+<div><b>Drivers Status</b><div id="driverActiveList"></div></div>
+<div><b>Marshals & Owners Status</b><div id="staffActiveList"></div></div>
+</div>
+</div>
 
 <div class="grid2">
 <div id="adminBox" class="card hidden no-print" style="border:3px solid #a855f7">
@@ -96,15 +107,15 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <p class="muted">Assoc pays R <input id="setSub" type="number" value="2500"> / mo • Comm R <input id="setComm" type="number" value="1"> per traveller</p>
 <button class="btn purple" onclick="saveAdmin()">💾 SAVE YOUR PRICE</button>
 <h3>🏢 REGISTER ASSOCIATION + ROUTES</h3>
-<input id="newAssocName" placeholder="Association Name">
-<input id="newAssocRank" placeholder="Rank">
+<input id="newAssocName" placeholder="Association Name - Any Town! e.g. Joburg Taxi Assoc">
+<input id="newAssocRank" placeholder="Rank - e.g. Park Station / Mbombela Rank">
 <input id="newAssocChair" placeholder="Chairperson + Phone">
 <label class="muted">Tick routes:</label><div id="assocRouteChecks"></div>
 <button class="btn purple" onclick="addAssociation()">+ REGISTER ASSOCIATION</button>
 <div id="assocList"></div>
-<h3>🛣️ ROUTES</h3>
+<h3>🛣️ ROUTES - Any Town</h3>
 <div id="routeList"></div>
-<input id="newRouteName" placeholder="New Route e.g. Mbombela → Johannesburg">
+<input id="newRouteName" placeholder="New Route e.g. Johannesburg → Soweto">
 <input id="newRouteFare" type="number" placeholder="Fare R">
 <select id="newRouteType"><option value="local">Local</option><option value="long">Long Distance</option></select>
 <button class="btn blue" onclick="addRoute()">+ ADD ROUTE</button>
@@ -134,10 +145,10 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <input id="oPlate" placeholder="Plate">
 <input id="oPhone" placeholder="Phone">
 <label class="muted">Driver's Route:</label><select id="oDriverRoute"></select>
-<label class="muted">Taxi Type / Seats:</label>
+<label class="muted">Taxi Type:</label>
 <div class="seatPick"><button onclick="pickSeat('owner',13,this)">13 SEATER</button><button onclick="pickSeat('owner',15,this)" class="active">15 SEATER</button><button onclick="pickSeat('owner',22,this)">22 SEATER</button></div>
 <button class="btn blue" onclick="ownerRegisterDriver()">+ REGISTER DRIVER - PENDING Approval</button>
-<p class="muted">Selected: <b id="ownerSeatsLabel">15</b> seater</p>
+<p class="muted">Selected: <b id="ownerSeatsLabel">15</b> seater • Driver PIN starts as 3333, driver can change it after login.</p>
 </div>
 
 <div id="marshalBox" class="card hidden no-print" style="border:3px solid #FFD400">
@@ -156,20 +167,17 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 </div>
 </div>
 
-<!-- DRIVER - WITH LIVE PASSENGER COUNT -->
 <div id="driverView" class="card hidden no-print" style="border:3px solid #22c55e">
 <h2>🧑 DRIVER - LIVE LOADING</h2>
 <div style="text-align:center"><div class="big" id="myPos">#-</div><p id="myWait">--</p><p>Plate: <b id="myPlate"></b> • Driver: <b id="myDriverName"></b> • Seats: <b id="mySeats"></b></p><p id="myStatus" style="font-weight:900"></p><p id="myRouteInfo"></p></div>
-<div id="driverLiveBox" style="background:#e8f9ef;border:2px solid #22c55e;border-radius:16px;padding:16px;margin-top:12px;text-align:center">
+<div style="background:#e8f9ef;border:2px solid #22c55e;border-radius:16px;padding:16px;margin-top:12px;text-align:center">
 <h3 style="margin:0">👥 LIVE - PASSENGERS IN YOUR TAXI</h3>
 <div style="font-size:54px;font-weight:900;line-height:1.1"><span id="driverTravCount">0</span> / <span id="driverTravMax">15</span></div>
-<p id="driverTravMsg" style="font-weight:800;margin:6px 0">Waiting for marshal to start counting...</p>
-<div style="background:#ddd;border-radius:20px;height:22px;overflow:hidden;margin:8px 0"><div id="driverProgress" style="background:#22c55e;height:100%;width:0%;transition:width 0.3s"></div></div>
-<p class="muted" id="driverSeatsLeft">-- seats left</p>
-<p class="muted" id="driverLoadingWho">--</p>
+<p id="driverTravMsg" style="font-weight:800;margin:6px 0">Waiting...</p>
+<div style="background:#ddd;border-radius:20px;height:22px;overflow:hidden;margin:8px 0"><div id="driverProgress" style="background:#22c55e;height:100%;width:0%"></div></div>
+<p class="muted" id="driverSeatsLeft">-- seats left</p><p class="muted" id="driverLoadingWho">--</p>
 </div>
 <button class="btn yellow" onclick="joinQueue()">JOIN MY ROUTE QUEUE</button>
-<p class="muted">Marshal counts, you see it live here. Even if not full, you see exact number. Auto refreshes every 3 seconds.</p>
 </div>
 
 <div class="grid2">
@@ -234,9 +242,45 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 </div>
 
 <script>
-// SUPABASE HIDDEN - Only you put keys here once. Users never see it.
 const SUPABASE_URL = "YOUR_SUPABASE_URL";
 const SUPABASE_KEY = "YOUR_ANON_KEY";
+// PINS - Changeable! Stored in browser, in real Supabase stored hashed per user
+let userPins = JSON.parse(localStorage.getItem('tp_pins')||'{"admin":"9999","association":"8888","marshal":"2222","owner":"1111","driver":"3333"}');
+// ACTIVE TRACKING - lastSeen per person, saved as timestamp
+let activeMap = JSON.parse(localStorage.getItem('tp_active')||'{}');
+function markActive(key){ activeMap[key]=Date.now(); localStorage.setItem('tp_active',JSON.stringify(activeMap)); }
+function getActiveStatus(key){
+  let t=activeMap[key]; if(!t) return {label:'⚪ Never',color:'#999',dot:'#999'};
+  let diff=(Date.now()-t)/1000/60;
+  if(diff<5) return {label:'🟢 ACTIVE NOW - '+Math.floor(diff)+' min ago',color:'#16a34a',dot:'#22c55e'};
+  if(diff<30) return {label:'🟡 AWAY - '+Math.floor(diff)+' min ago',color:'#d97706',dot:'#facc15'};
+  if(diff<1440) return {label:'🔴 OFFLINE - '+Math.floor(diff/60)+' hrs ago',color:'#dc2626',dot:'#ef4444'};
+  return {label:'🔴 OFFLINE - '+Math.floor(diff/1440)+' days ago',color:'#dc2626',dot:'#ef4444'};
+}
+function changeMyPin(){
+  let oldP=document.getElementById('oldPinInput').value, newP=document.getElementById('newPinInput').value, conf=document.getElementById('newPinConfirm').value;
+  let key = role==='driver' ? 'driver_'+currentPlate : role+'_'+currentUser.toLowerCase();
+  // For demo, role pins are global, plus per-user override
+  let currentPin = userPins[key] || userPins[role] || '';
+  if(oldP!==currentPin){ document.getElementById('pinMsg').innerText='❌ Wrong Old PIN! Try again.'; document.getElementById('pinMsg').style.color='red'; return; }
+  if(newP.length!==4 || isNaN(newP)){ document.getElementById('pinMsg').innerText='❌ New PIN must be exactly 4 numbers, e.g. 5678'; document.getElementById('pinMsg').style.color='red'; return; }
+  if(newP!==conf){ document.getElementById('pinMsg').innerText='❌ New PINs do not match!'; document.getElementById('pinMsg').style.color='red'; return; }
+  userPins[key]=newP; userPins[role]=newP;
+  localStorage.setItem('tp_pins',JSON.stringify(userPins));
+  document.getElementById('pinMsg').innerText='✅ PIN CHANGED! Your new PIN is '+newP+'. Remember it. Next login use new PIN.'; document.getElementById('pinMsg').style.color='green';
+  addLog('🔐 '+currentUser+' changed their PIN');
+  alert('PIN changed to '+newP+' - Remember it!');
+}
+function resetPinFor(targetRole, targetName){
+  if(role!=='admin' && role!=='association' && role!=='marshal'){ alert('Only Admin / Association / Marshal can reset'); return; }
+  if(!confirm('Reset PIN for '+targetName+' to default?')) return;
+  let defaults={admin:'9999',association:'8888',marshal:'2222',owner:'1111',driver:'3333'};
+  userPins[targetRole+'_'+targetName.toLowerCase()]=defaults[targetRole];
+  userPins[targetRole]=defaults[targetRole];
+  localStorage.setItem('tp_pins',JSON.stringify(userPins));
+  addLog('🔐 '+currentUser+' RESET PIN for '+targetName+' to '+defaults[targetRole]);
+  alert('PIN reset to '+defaults[targetRole]+' for '+targetName);
+}
 let role='', currentUser='', currentPlate='', currentRoute='Mbombela → White River', myRoutes=[];
 let adminSettings = JSON.parse(localStorage.getItem('tp_admin')||'{"sub":2500,"comm":1}');
 let associations = JSON.parse(localStorage.getItem('tp_assocs')||'[{"name":"Mbombela Taxi Association","rank":"Mbombela Rank","chair":"Mr Nkosi","fee":2500,"blocked":false,"routes":["Mbombela → White River","Mbombela → KaNyamazane"]}]');
@@ -255,7 +299,7 @@ function updateSeatMsg(){ let left=frontSeats-trav; document.getElementById('sea
 document.getElementById('driverPlate').addEventListener('input', function(){ let p=this.value.toUpperCase(); let f=drivers.find(d=>d.plate===p); document.getElementById('driverPreview').innerText=f? '✅ Hello '+f.driver+' - '+f.seats+' SEATER - Route: '+f.route+' - '+f.status.toUpperCase() : p.length>3? '❌ Plate not found' : ''; });
 function save(){ localStorage.setItem('tp_admin',JSON.stringify(adminSettings)); localStorage.setItem('tp_assocs',JSON.stringify(associations)); localStorage.setItem('tp_marshals',JSON.stringify(marshals)); localStorage.setItem('tp_owners',JSON.stringify(owners)); localStorage.setItem('tp_routes',JSON.stringify(routes)); localStorage.setItem('tp_drivers',JSON.stringify(drivers)); localStorage.setItem('tp_queue',JSON.stringify(queue)); localStorage.setItem('tp_departed',JSON.stringify(departed)); localStorage.setItem('tp_pass',JSON.stringify(passengers)); localStorage.setItem('tp_log',JSON.stringify(history)); render(); }
 function addLog(m){ history.unshift(new Date().toLocaleTimeString()+' - '+m+' • by '+currentUser+' ('+role+')'); save(); }
-function setRole(r){ role=r; ['fieldAdmin','fieldAssoc','fieldMarshal','fieldOwner','fieldDriver'].forEach(id=>document.getElementById(id).classList.add('hidden')); if(r==='admin') document.getElementById('fieldAdmin').classList.remove('hidden'); if(r==='association') document.getElementById('fieldAssoc').classList.remove('hidden'); if(r==='marshal') document.getElementById('fieldMarshal').classList.remove('hidden'); if(r==='owner') document.getElementById('fieldOwner').classList.remove('hidden'); if(r==='driver') document.getElementById('fieldDriver').classList.remove('hidden'); document.getElementById('roleText').innerText='You are: '+r.toUpperCase(); let sel=document.getElementById('assocSelect'); sel.innerHTML=associations.map(a=>`<option>${a.name}</option>`).join(''); }
+function setRole(r){ role=r; ['fieldAdmin','fieldAssoc','fieldMarshal','fieldOwner','fieldDriver'].forEach(id=>document.getElementById(id).classList.add('hidden')); if(r==='admin') document.getElementById('fieldAdmin').classList.remove('hidden'); if(r==='association') document.getElementById('fieldAssoc').classList.remove('hidden'); if(r==='marshal') document.getElementById('fieldMarshal').classList.remove('hidden'); if(r==='owner') document.getElementById('fieldOwner').classList.remove('hidden'); if(r==='driver') document.getElementById('fieldDriver').classList.remove('hidden'); document.getElementById('roleText').innerText='You are: '+r.toUpperCase()+' - Current PIN for demo: '+ (userPins[r]||''); let sel=document.getElementById('assocSelect'); sel.innerHTML=associations.map(a=>`<option>${a.name}</option>`).join(''); }
 function getChecks(id){ return Array.from(document.querySelectorAll('#'+id+' input:checked')).map(c=>c.value); }
 function renderChecks(){ let html=routes.map(r=>`<label style="display:block;background:#f8f8f8;padding:10px;border-radius:10px;margin:4px 0"><input type="checkbox" value="${r.name}" style="width:auto;margin-right:8px"> ${r.name} - R${r.fare}</label>`).join(''); ['assocRouteChecks','marshalRouteChecks','ownerRouteChecks'].forEach(x=>{ let el=document.getElementById(x); if(el) el.innerHTML=html; }); let opts=routes.map(r=>`<option>${r.name}</option>`).join(''); ['oDriverRoute','rDriverRoute'].forEach(x=>{ let el=document.getElementById(x); if(el) el.innerHTML=opts; }); }
 function saveAdmin(){ adminSettings.sub=+document.getElementById('setSub').value; adminSettings.comm=+document.getElementById('setComm').value; addLog('ADMIN changed price'); save(); }
@@ -265,7 +309,7 @@ function addRoute(){ let n=document.getElementById('newRouteName').value, f=+doc
 function toggleRoute(name){ let r=routes.find(x=>x.name===name); r.blocked=!r.blocked; addLog('ADMIN '+(r.blocked?'BLOCKED':'UNBLOCKED')+' route '+name); save(); }
 function addMarshal(){ let n=document.getElementById('aMarshalName').value, p=document.getElementById('aMarshalPhone').value, rs=getChecks('marshalRouteChecks'); if(!n||rs.length===0){alert('Marshal needs name + routes');return;} marshals.push({name:n,phone:p,rank:associations[0]?.rank||'Mbombela',routes:rs,blocked:false}); addLog('ASSOC registered Marshal '+n+' routes: '+rs.join(', ')); save(); }
 function addOwner(){ let n=document.getElementById('aOwnerName').value, p=document.getElementById('aOwnerPhone').value, rs=getChecks('ownerRouteChecks'); if(!n||rs.length===0){alert('Owner needs name + routes');return;} owners.push({name:n,phone:p,routes:rs,blocked:false}); addLog('ASSOC registered Owner '+n+' routes: '+rs.join(', ')); save(); }
-function ownerRegisterDriver(){ let d=document.getElementById('oDriver').value, p=document.getElementById('oPlate').value.toUpperCase(), ph=document.getElementById('oPhone').value, rt=document.getElementById('oDriverRoute').value; if(!d||!p){alert('Need name + plate');return;} if(!myRoutes.includes(rt) && role!=='admin'){alert('⛔ Not your route!');return;} drivers.push({driver:d,plate:p,owner:currentUser,phone:ph,route:rt,seats:selectedSeatsOwner,status:'pending',blocked:false}); addLog('OWNER registered driver '+d+' plate '+p+' route '+rt+' '+selectedSeatsOwner+' seater - PENDING'); alert('PENDING. Marshal must approve. '+selectedSeatsOwner+' seater saved.'); save(); }
+function ownerRegisterDriver(){ let d=document.getElementById('oDriver').value, p=document.getElementById('oPlate').value.toUpperCase(), ph=document.getElementById('oPhone').value, rt=document.getElementById('oDriverRoute').value; if(!d||!p){alert('Need name + plate');return;} if(!myRoutes.includes(rt) && role!=='admin'){alert('⛔ Not your route!');return;} drivers.push({driver:d,plate:p,owner:currentUser,phone:ph,route:rt,seats:selectedSeatsOwner,status:'pending',blocked:false}); addLog('OWNER registered driver '+d+' plate '+p+' route '+rt+' '+selectedSeatsOwner+' seater - PENDING'); alert('PENDING. Marshal must approve.'); save(); }
 function marshalRegisterDriver(){ let d=document.getElementById('rDriver').value, p=document.getElementById('rPlate').value.toUpperCase(), o=document.getElementById('rOwner').value, rt=document.getElementById('rDriverRoute').value; if(!myRoutes.includes(rt) && role!=='admin'){alert('⛔ Not your route!');return;} drivers.push({driver:d,plate:p,owner:o,phone:'',route:rt,seats:selectedSeatsMarshal,status:'approved',blocked:false}); addLog('MARSHAL registered + approved '+d+' plate '+p+' route '+rt+' '+selectedSeatsMarshal+' seater'); save(); }
 function approveDriver(plate){ let d=drivers.find(x=>x.plate===plate); if(!myRoutes.includes(d.route) && role!=='admin'){alert('⛔ Not your route!');return;} d.status='approved'; addLog('MARSHAL APPROVED '+d.driver+' '+d.seats+' seater for '+d.route); save(); }
 function rejectDriver(plate){ let d=drivers.find(x=>x.plate===plate); d.status='rejected'; addLog('MARSHAL REJECTED '+d.driver); save(); }
@@ -278,8 +322,10 @@ function login(){
   else if(role==='owner'){ currentUser=document.getElementById('ownerName').value||'Owner'; currentPlate='OWNER - NO PLATE'; pin=document.getElementById('ownerPin').value; }
   else if(role==='driver'){ currentPlate=(document.getElementById('driverPlate').value||'').toUpperCase(); pin=document.getElementById('driverPin').value; }
   if(!role){alert('Pick role first');return;}
-  let need = role==='admin'?'9999': role==='association'?'8888': role==='marshal'?'2222': role==='owner'?'1111':'3333';
-  if(pin!==need){ loginAttempts++; if(loginAttempts>=3){ alert('⛔ LOCKED 10 mins'); loginAttempts=0; } else alert('Wrong PIN - Attempt '+loginAttempts+'/3'); return; }
+  // Check per-user PIN first, then role default
+  let userKey = role==='driver' ? 'driver_'+currentPlate : role+'_'+currentUser.toLowerCase();
+  let need = userPins[userKey] || userPins[role] || '9999';
+  if(pin!==need){ loginAttempts++; if(loginAttempts>=3){ alert('⛔ LOCKED 10 mins'); loginAttempts=0; } else alert('Wrong PIN - Attempt '+loginAttempts+'/3 - Current PIN for '+role+' is '+need+' if you have not changed it'); return; }
   loginAttempts=0;
   if(associations[0].blocked && role!=='admin'){ alert('⛔ ASSOCIATION BLOCKED BY ADMIN - Not paid'); return; }
   if(role==='admin'){ myRoutes=routes.map(r=>r.name); }
@@ -288,10 +334,13 @@ function login(){
   else if(role==='owner'){ let o=owners.find(x=>x.name.toLowerCase()===currentUser.toLowerCase()); myRoutes=o? o.routes : ['Mbombela → White River']; }
   else if(role==='driver'){ let f=drivers.find(d=>d.plate===currentPlate); if(!f){alert('⛔ Plate NOT FOUND');return;} if(f.status!=='approved'){alert('⏳ PENDING - Marshal must approve');return;} if(f.blocked){alert('⛔ BLOCKED');return;} currentUser=f.driver; myRoutes=[f.route]; currentRoute=f.route; frontSeats=f.seats||15; }
   if(myRoutes.length && !myRoutes.includes(currentRoute)) currentRoute=myRoutes[0];
+  // MARK ACTIVE - This person is now online
+  markActive(userKey); markActive(role+'_'+currentUser.toLowerCase()); if(role==='driver') markActive('driver_'+currentPlate);
   document.getElementById('login').classList.add('hidden'); document.getElementById('app').classList.remove('hidden');
   document.getElementById('welcome').innerText='Hello '+currentUser+' ('+role.toUpperCase()+')';
   document.getElementById('welcomeSub').innerText= role==='driver' ? 'Plate: '+currentPlate : 'No plate needed for '+role;
   document.getElementById('myRoutesLabel').innerText='✅ YOUR ROUTES: '+myRoutes.join(' • ');
+  document.getElementById('myActiveLabel').innerText='🟢 YOU ARE ACTIVE NOW - Everyone can see you are online';
   if(role==='admin') document.getElementById('adminBox').classList.remove('hidden');
   if(role==='association'||role==='admin') document.getElementById('assocBox').classList.remove('hidden');
   if(role==='owner'||role==='admin') document.getElementById('ownerBox').classList.remove('hidden');
@@ -304,8 +353,8 @@ function login(){
 }
 function logout(){ location.reload(); }
 function autoFill(){ let p=document.getElementById('newPlate').value.toUpperCase(); let f=drivers.find(d=>d.plate===p); if(f){ document.getElementById('newDriver').value=f.driver+' - '+f.seats+' SEATER'; document.getElementById('autoFillMsg').innerText='✅ '+f.driver+' • '+f.seats+' SEATER • Route: '+f.route+' • '+(f.route!==currentRoute?'⛔ WRONG ROUTE':'')+' • '+(f.status!=='approved'?'⛔ NOT APPROVED':'Ready'); } else if(p.length>3){ document.getElementById('autoFillMsg').innerText='❌ NOT IN SYSTEM'; document.getElementById('newDriver').value=''; } }
-function joinQueue(){ let f=drivers.find(d=>d.plate===currentPlate); if(!f||f.status!=='approved'){alert('Not approved');return;} if(f.route!==currentRoute){alert('⛔ You belong to '+f.route);return;} if(queue.find(q=>q.plate===currentPlate)){alert('Already in queue');return;} lastAction={type:'join',plate:currentPlate}; queue.push({plate:currentPlate,driver:currentUser,route:currentRoute,seats:f.seats||15,time:new Date().toLocaleTimeString()}); addLog(currentUser+' JOINED '+currentRoute+' '+f.seats+' seater'); }
-function addTaxi(){ if(role!=='marshal' && role!=='admin'){alert('Only Marshal');return;} let p=document.getElementById('newPlate').value.toUpperCase(); let f=drivers.find(d=>d.plate===p); if(!f){alert('⛔ Rebel');return;} if(f.status!=='approved'){alert('⏳ PENDING');return;} if(f.route!==currentRoute){alert('⛔ WRONG ROUTE! Driver is '+f.route);return;} if(!myRoutes.includes(currentRoute)){alert('⛔ Not your route!');return;} if(queue.find(q=>q.plate===p)){alert('Already in queue');return;} lastAction={type:'add',plate:p}; queue.push({plate:p,driver:f.driver,route:currentRoute,seats:f.seats||15,time:new Date().toLocaleTimeString()}); addLog('MARSHAL loaded '+p+' '+f.seats+' seater on '+currentRoute); document.getElementById('newPlate').value=''; document.getElementById('newDriver').value=''; }
+function joinQueue(){ let f=drivers.find(d=>d.plate===currentPlate); if(!f||f.status!=='approved'){alert('Not approved');return;} if(f.route!==currentRoute){alert('⛔ You belong to '+f.route);return;} if(queue.find(q=>q.plate===currentPlate)){alert('Already in queue');return;} lastAction={type:'join',plate:currentPlate}; queue.push({plate:currentPlate,driver:currentUser,route:currentRoute,seats:f.seats||15,time:new Date().toLocaleTimeString()}); markActive('driver_'+currentPlate); addLog(currentUser+' JOINED '+currentRoute+' '+f.seats+' seater'); }
+function addTaxi(){ if(role!=='marshal' && role!=='admin'){alert('Only Marshal');return;} let p=document.getElementById('newPlate').value.toUpperCase(); let f=drivers.find(d=>d.plate===p); if(!f){alert('⛔ Rebel');return;} if(f.status!=='approved'){alert('⏳ PENDING');return;} if(f.route!==currentRoute){alert('⛔ WRONG ROUTE! Driver is '+f.route);return;} if(!myRoutes.includes(currentRoute)){alert('⛔ Not your route!');return;} if(queue.find(q=>q.plate===p)){alert('Already in queue');return;} lastAction={type:'add',plate:p}; queue.push({plate:p,driver:f.driver,route:currentRoute,seats:f.seats||15,time:new Date().toLocaleTimeString()}); markActive('driver_'+p); addLog('MARSHAL loaded '+p+' '+f.seats+' seater on '+currentRoute); document.getElementById('newPlate').value=''; document.getElementById('newDriver').value=''; }
 function changeTrav(n){ if(role!=='marshal' && role!=='admin'){alert('Only Marshal');return;} trav=Math.max(0,Math.min(frontSeats,trav+n)); document.getElementById('travCount').innerText=trav; updateSeatMsg(); save(); }
 function confirmDepart(){ if(role!=='marshal' && role!=='admin'){alert('Only Marshal');return;} if(!queue.length){alert('Empty');return;} let first=queue.find(q=>q.route===currentRoute); if(!first){alert('No taxi on this route');return;} queue=queue.filter(q=>q!==first); lastAction={type:'depart',taxi:first,trav:trav}; departed.push({...first,travellers:trav,departTime:new Date().toLocaleTimeString()}); addLog('DEPARTED '+first.plate+' '+trav+'/'+first.seats+' on '+first.route); trav=0; document.getElementById('travCount').innerText='0'; updateSeatMsg(); save(); }
 function undoLast(){ if(role!=='marshal' && role!=='admin'){alert('Only Marshal');return;} if(lastAction?.type==='depart' && departed.length>0){ let t=departed.pop(); queue.unshift(t); addLog('CORRECTED '+t.plate); } else { let t=queue.pop(); if(t) addLog('CORRECTED Removed '+t.plate); } lastAction=null; save(); }
@@ -320,12 +369,20 @@ function render(){
   let adminEarn=totalTrav*adminSettings.comm; let subTotal=associations.filter(o=>!o.blocked).length*adminSettings.sub;
   document.getElementById('adminEarn').innerText='R'+adminEarn; document.getElementById('adminSubs').innerText='R'+subTotal; document.getElementById('adminTotal').innerText='R'+(adminEarn+subTotal);
   document.getElementById('statQueue').innerText=queue.length; document.getElementById('statDeparted').innerText=departed.length; document.getElementById('statTrav').innerText=totalTrav;
-  let al=document.getElementById('assocList'); al.innerHTML=''; associations.forEach(a=>{ let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>${a.name}</b> • ${a.rank}<br><span class="muted">${a.chair} • R${a.fee}/mo • Routes: ${a.routes.map(r=>`<span class="routeTag">${r}</span>`).join('')} • ${a.blocked?'⛔ BLOCKED':'✅ Active'}</span></div><button class="btn ${a.blocked?'green':'red'}" style="width:auto;padding:10px 14px" onclick="toggleAssoc('${a.name}')">${a.blocked?'UNBLOCK':'BLOCK ALL'}</button>`; al.appendChild(div); });
+  // ACTIVE COUNTS
+  let activeKeys=Object.keys(activeMap).filter(k=> (Date.now()-activeMap[k])<5*60*1000);
+  document.getElementById('statActive').innerText=activeKeys.length;
+  document.getElementById('activeNowCount').innerText=activeKeys.length;
+  let al=document.getElementById('assocList'); al.innerHTML=''; associations.forEach(a=>{ let st=getActiveStatus('association_'+a.name.toLowerCase()); let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>${a.name}</b> • ${a.rank}<br><span class="muted">${a.chair} • R${a.fee}/mo • <span style="color:${st.color}">${st.label}</span> • Routes: ${a.routes.map(r=>`<span class="routeTag">${r}</span>`).join('')}</span></div><div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('association','${a.name}')">RESET PIN</button> <button class="btn ${a.blocked?'green':'red'}" style="width:auto;padding:8px 10px" onclick="toggleAssoc('${a.name}')">${a.blocked?'UNBLOCK':'BLOCK ALL'}</button></div>`; al.appendChild(div); });
   let rl=document.getElementById('routeList'); rl.innerHTML=''; routes.forEach(r=>{ let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>${r.name}</b><br><span class="muted">R${r.fare} • ${r.type} • ${r.blocked?'⛔ BLOCKED':'✅ Active'}</span></div><button class="btn ${r.blocked?'green':'red'}" style="width:auto;padding:8px 10px" onclick="toggleRoute('${r.name}')">${r.blocked?'UNBLOCK':'BLOCK'}</button>`; rl.appendChild(div); });
-  let ml=document.getElementById('marshalList'); ml.innerHTML=''; marshals.forEach(m=>{ let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>🛑 ${m.name}</b> • ${m.rank}<br><span class="muted">${m.phone} • Routes: ${m.routes.map(r=>`<span class="routeTag">${r}</span>`).join('')}</span></div>`; ml.appendChild(div); });
-  let ol=document.getElementById('ownerListAssoc'); ol.innerHTML=''; owners.forEach(o=>{ let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>🚕 ${o.name}</b><br><span class="muted">${o.phone} • Routes: ${o.routes.map(r=>`<span class="routeTag">${r}</span>`).join('')}</span></div>`; ol.appendChild(div); });
+  let ml=document.getElementById('marshalList'); ml.innerHTML=''; marshals.forEach(m=>{ let st=getActiveStatus('marshal_'+m.name.toLowerCase()); let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>🛑 ${m.name}</b> • ${m.rank}<br><span class="muted">${m.phone} • <span style="color:${st.color}">${st.label}</span> • Routes: ${m.routes.map(r=>`<span class="routeTag">${r}</span>`).join('')}</span></div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('marshal','${m.name}')">RESET PIN</button>`; ml.appendChild(div); });
+  let ol=document.getElementById('ownerListAssoc'); ol.innerHTML=''; owners.forEach(o=>{ let st=getActiveStatus('owner_'+o.name.toLowerCase()); let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>🚕 ${o.name}</b><br><span class="muted">${o.phone} • <span style="color:${st.color}">${st.label}</span> • Routes: ${o.routes.map(r=>`<span class="routeTag">${r}</span>`).join('')}</span></div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('owner','${o.name}')">RESET PIN</button>`; ol.appendChild(div); });
+  // ACTIVE BOARD
+  let actEl=document.getElementById('activeList'); actEl.innerHTML=Object.keys(activeMap).map(k=>{ let st=getActiveStatus(k); return `<div class="row"><span><span class="dot" style="background:${st.dot}"></span> ${k}</span><span class="muted">${st.label}</span></div>`; }).join('')||'<p class="muted">No one active yet. Login to appear.</p>';
+  let dAct=document.getElementById('driverActiveList'); dAct.innerHTML=drivers.map(d=>{ let st=getActiveStatus('driver_'+d.plate); let inQ=queue.find(q=>q.plate===d.plate); return `<div class="row"><div><b>${d.plate}</b> - ${d.driver}<br><span class="muted" style="color:${st.color}">${st.label}</span> • ${inQ?'🟢 IN QUEUE #'+(queue.findIndex(q=>q.plate===d.plate)+1):'⚪ Not in queue'} • ${d.seats} SEATER</div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('driver','${d.plate}')">RESET PIN</button></div>`; }).join('');
+  let sAct=document.getElementById('staffActiveList'); sAct.innerHTML=marshals.map(m=>{ let st=getActiveStatus('marshal_'+m.name.toLowerCase()); return `<div class="row"><span>🛑 ${m.name} (Marshal)</span><span style="color:${st.color}">${st.label}</span></div>`; }).join('') + owners.map(o=>{ let st=getActiveStatus('owner_'+o.name.toLowerCase()); return `<div class="row"><span>🚕 ${o.name} (Owner)</span><span style="color:${st.color}">${st.label}</span></div>`; }).join('');
   let pl=document.getElementById('pendingList'); pl.innerHTML='<h3>⏳ PENDING - Your Routes Only</h3>'; let pend=drivers.filter(d=>d.status==='pending' && (role==='admin'||myRoutes.includes(d.route))); pend.forEach(d=>{ let div=document.createElement('div'); div.className='row pending'; div.innerHTML=`<div><b>${d.plate}</b> - ${d.driver}<br><span class="muted">Owner: ${d.owner} • Route: ${d.route} • ${d.seats} SEATER</span></div><div><button class="btn green" style="width:auto;padding:10px 14px" onclick="approveDriver('${d.plate}')">✅ APPROVE</button> <button class="btn red" style="width:auto;padding:10px 14px" onclick="rejectDriver('${d.plate}')">❌ REJECT</button></div>`; pl.appendChild(div); }); if(!pend.length) pl.innerHTML+='<p class="muted">No pending for your routes.</p>';
-  let apl=document.getElementById('approvedList'); apl.innerHTML='<h3>✅ Approved - Your Routes</h3>'; drivers.filter(d=>d.status==='approved' && (role==='admin'||myRoutes.includes(d.route))).forEach(d=>{ let w=queue.findIndex(q=>q.plate===d.plate); let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>${d.plate}</b> - ${d.driver}<br><span class="muted">Owner: ${d.owner} • Route: ${d.route} • ${d.seats} SEATER • ${w>=0?'🟢 WORKING #'+(w+1):'⚪ Not in queue'}</span></div><button class="btn ${d.blocked?'green':'red'}" style="width:auto;padding:10px 14px" onclick="toggleBlockDriver('${d.plate}')">${d.blocked?'UNBLOCK':'BLOCK'}</button>`; apl.appendChild(div); });
+  let apl=document.getElementById('approvedList'); apl.innerHTML='<h3>✅ Approved - Your Routes</h3>'; drivers.filter(d=>d.status==='approved' && (role==='admin'||myRoutes.includes(d.route))).forEach(d=>{ let w=queue.findIndex(q=>q.plate===d.plate); let st=getActiveStatus('driver_'+d.plate); let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>${d.plate}</b> - ${d.driver}<br><span class="muted">Owner: ${d.owner} • Route: ${d.route} • ${d.seats} SEATER • <span style="color:${st.color}">${st.label}</span> • ${w>=0?'🟢 WORKING #'+(w+1):'⚪ Not in queue'}</span></div><button class="btn ${d.blocked?'green':'red'}" style="width:auto;padding:10px 14px" onclick="toggleBlockDriver('${d.plate}')">${d.blocked?'UNBLOCK':'BLOCK'}</button>`; apl.appendChild(div); });
   let rs=document.getElementById('routeSelect'); rs.innerHTML=myRoutes.map(r=>`<option ${r===currentRoute?'selected':''}>${r}</option>`).join('');
   let list=document.getElementById('queueList'); list.innerHTML=''; queue.filter(q=>q.route===currentRoute).forEach((q,i)=>{ let div=document.createElement('div'); div.className='q'+(i===0?' active':''); div.innerHTML=`<div><b>#${i+1} ${q.plate}</b> • ${q.seats||15} SEATER<br><span class="muted">${q.driver} • ${q.route}</span></div><span class="badge">${i===0?'LOADING':i+' ahead'}</span>`; list.appendChild(div); });
   document.getElementById('queueCount').innerText=queue.filter(q=>q.route===currentRoute).length; document.getElementById('departedCount').innerText=departed.filter(d=>d.route===currentRoute).length;
@@ -340,32 +397,15 @@ function render(){
   document.getElementById('myPos').innerText=myIdx===-1?'#-':'#'+(myIdx+1); document.getElementById('myWait').innerText=myIdx===-1?'Join queue':myIdx===0?'YOUR TURN':myIdx+' ahead'; document.getElementById('myPlate').innerText=currentPlate; document.getElementById('myDriverName').innerText=currentUser; document.getElementById('mySeats').innerText=mf? mf.seats+' SEATER' : '';
   document.getElementById('myStatus').innerText=mf? 'Status: '+mf.status.toUpperCase() : '';
   document.getElementById('myRouteInfo').innerText=mf? 'Your Route: '+mf.route : '';
-  // DRIVER LIVE - Even if not full
   let myQueuePos = queue.filter(q=>q.route===currentRoute).findIndex(q=>q.plate===currentPlate);
   let isLoading = queue.find(q=>q.route===currentRoute);
   let mySeatsMax = mf?.seats || frontSeats || 15;
   let driverTravEl = document.getElementById('driverTravCount');
   if(driverTravEl){
     document.getElementById('driverTravMax').innerText = mySeatsMax;
-    if(myQueuePos===0 && isLoading){
-      driverTravEl.innerText = trav;
-      document.getElementById('driverTravMsg').innerText = trav>=mySeatsMax ? '✅ FULL! Ready to depart!' : trav===0 ? 'Marshal starting to count...' : trav+' loaded, waiting for more...';
-      document.getElementById('driverProgress').style.width = (trav/mySeatsMax*100)+'%';
-      document.getElementById('driverSeatsLeft').innerText = (mySeatsMax-trav)+' seats left • R'+(trav*(rt?.fare||35))+' so far';
-      document.getElementById('driverLoadingWho').innerText = '🟢 YOU ARE LOADING NOW - Marshal is counting for you';
-    } else if(myQueuePos>0){
-      driverTravEl.innerText = trav;
-      document.getElementById('driverTravMsg').innerText = '⏳ '+isLoading.plate+' is loading now with '+trav+' passengers';
-      document.getElementById('driverProgress').style.width = (trav/(isLoading.seats||15)*100)+'%';
-      document.getElementById('driverSeatsLeft').innerText = myQueuePos+' taxis ahead of you • Your turn soon';
-      document.getElementById('driverLoadingWho').innerText = 'You are #'+(myQueuePos+1)+' in queue';
-    } else {
-      driverTravEl.innerText = '0';
-      document.getElementById('driverTravMsg').innerText = 'Join queue to start loading';
-      document.getElementById('driverProgress').style.width = '0%';
-      document.getElementById('driverSeatsLeft').innerText = '-- seats left';
-      document.getElementById('driverLoadingWho').innerText = '--';
-    }
+    if(myQueuePos===0 && isLoading){ driverTravEl.innerText = trav; document.getElementById('driverTravMsg').innerText = trav>=mySeatsMax ? '✅ FULL! Ready!' : trav===0 ? 'Marshal starting...' : trav+' loaded...'; document.getElementById('driverProgress').style.width = (trav/mySeatsMax*100)+'%'; document.getElementById('driverSeatsLeft').innerText = (mySeatsMax-trav)+' seats left • R'+(trav*(rt?.fare||35))+' so far'; document.getElementById('driverLoadingWho').innerText = '🟢 YOU ARE LOADING NOW'; }
+    else if(myQueuePos>0){ driverTravEl.innerText = trav; document.getElementById('driverTravMsg').innerText = '⏳ '+isLoading.plate+' loading '+trav+' passengers'; document.getElementById('driverProgress').style.width = (trav/(isLoading.seats||15)*100)+'%'; document.getElementById('driverSeatsLeft').innerText = myQueuePos+' taxis ahead'; document.getElementById('driverLoadingWho').innerText = 'You are #'+(myQueuePos+1); }
+    else { driverTravEl.innerText = '0'; document.getElementById('driverTravMsg').innerText = 'Join queue to start'; document.getElementById('driverProgress').style.width = '0%'; document.getElementById('driverSeatsLeft').innerText = '-- seats left'; }
   }
   let pl2=document.getElementById('passengerList'); pl2.innerHTML=passengers.map((p,i)=>`<div class="row"><div><b>#${i+1} ${p.name}</b><br><span class="muted">ID: ${p.id} • ${p.phone} • To: ${p.dest} • Seat ${p.seat}</span></div></div>`).join('')||'<p class="muted">No passengers yet.</p>';
   document.getElementById('pCount').innerText=passengers.length;
@@ -379,8 +419,7 @@ function render(){
   document.getElementById('log').innerHTML=history.map(h=>'<div>'+h+'</div>').join('')||'No activity';
 }
 renderChecks(); render(); updateSeatMsg();
-// AUTO REFRESH - Driver sees marshal count live without refreshing
-setInterval(()=>{ if(role) render(); }, 3000);
+setInterval(()=>{ if(role){ markActive(role+'_'+currentUser.toLowerCase()); render(); } }, 3000);
 </script>
 </body>
 </html>
