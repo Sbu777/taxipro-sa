@@ -1,470 +1,284 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TaxiPro-SA v12 | Admin Active By Association</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaxiPro-SA v13</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',system-ui,Arial} body{margin:0;background:#f2f2f2;color:#111}
-header{background:linear-gradient(90deg,#111,#222);color:#fff;padding:0;overflow:hidden}
-.hero{display:flex;max-width:1200px;margin:auto;align-items:center;gap:20px;padding:18px}
-.hero img{width:340px;height:190px;object-fit:cover;border-radius:18px;border:4px solid #FFD400}
-.hero h1{font-size:38px;margin:0;line-height:1} .hero h1 span{color:#FFD400}
-.hero p{color:#ddd;font-size:15px;margin:6px 0}
-.badgeTop{background:#FFD400;color:#111;padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px;display:inline-block}
-.wrap{max-width:1200px;margin:auto;padding:16px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px} .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.card{background:#fff;border-radius:20px;padding:20px;margin-bottom:16px;border:1px solid #ddd;box-shadow:0 4px 18px rgba(0,0,0,.07)}
-h2{font-size:22px;margin:6px 0} h3{font-size:18px;margin:8px 0}
-input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#111;margin:7px 0;font-size:16px}
-.btn{width:100%;padding:15px;border:none;border-radius:14px;font-weight:900;font-size:16px;cursor:pointer;margin-top:8px}
-.green{background:#22c55e;color:#fff} .yellow{background:#FFD400;color:#111} .grey{background:#333;color:#fff} .red{background:#ef4444;color:#fff} .blue{background:#3b82f6;color:#fff} .purple{background:#a855f7;color:#fff} .orange{background:#f97316;color:#fff} .teal{background:#14b8a6;color:#fff} .black{background:#111;color:#fff}
-.muted{color:#666;font-size:14px} .hidden{display:none} .tabs{display:flex;gap:8px;flex-wrap:wrap} .tabs button{flex:1;padding:14px;border-radius:12px;border:none;font-weight:900;min-width:90px}
-.q{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;padding:14px;border-radius:14px;margin:8px 0;border-left:6px solid #FFD400} .q.active{border-left-color:#22c55e;background:#e8f9ef}
-.badge{background:#FFD400;color:#111;padding:6px 12px;border-radius:20px;font-weight:900;font-size:13px}
-.big{font-size:64px;text-align:center;font-weight:900;line-height:1} .trav{display:flex;align-items:center;justify-content:center;gap:20px} .trav button{width:70px;height:70px;border-radius:50%;font-size:32px;border:none;font-weight:900}
-.log{font-size:13px;color:#333;background:#f8f8f8;padding:12px;border-radius:12px;max-height:150px;overflow:auto}
-.row{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;padding:13px;border-radius:12px;margin:8px 0;gap:8px}
-.stat{display:flex;gap:10px} .stat div{flex:1;background:#111;color:#fff;border-radius:14px;padding:16px;text-align:center} .stat b{font-size:24px;display:block;color:#FFD400}
-.pending{border:2px dashed #f97316;background:#fff3e6} .routeTag{background:#eee;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block;margin:2px}
-.seatPick{display:flex;gap:8px} .seatPick button{flex:1;padding:14px;border-radius:12px;border:2px solid #ddd;background:#fff;font-weight:900;font-size:16px;cursor:pointer} .seatPick button.active{background:#111;color:#FFD400;border-color:#111}
-.taxiGallery{display:flex;gap:10px;overflow:auto;padding:4px} .taxiGallery figure{margin:0;text-align:center} .taxiGallery img{width:220px;height:140px;object-fit:cover;border-radius:14px;border:3px solid #FFD400} .taxiGallery figcaption{font-weight:900;font-size:13px;margin-top:4px}
-.loginField label{font-size:13px;color:#666;font-weight:700}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
-.assocCard{border:3px solid #a855f7;border-radius:18px;padding:16px;margin-bottom:14px;background:#fff}
-@media(max-width:800px){ .grid2,.grid3{grid-template-columns:1fr} .hero{flex-direction:column;text-align:center} .hero img{width:100%;height:180px} .hero h1{font-size:30px} }
-@media print{ body{background:#fff} .no-print{display:none!important} .card{box-shadow:none;border:1px solid #000} .wrap{max-width:100%} }
-</style>
-</head>
-<body>
-<header>
-<div class="hero">
-<img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=800&q=80" alt="Quantum">
-<div><span class="badgeTop">🇿🇦 SOUTH AFRICA • ALL TOWNS • ALL ASSOCIATIONS</span><h1>TAXI<span>PRO-SA</span> v12</h1><p>Admin → Association → Marshal / Owner → Driver</p><p>🚖 13 / 15 / 22 Seater • Admin Sees Active Per Association</p></div>
-<img src="https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=800&q=80" alt="Hiace">
-</div>
-</header>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f2f2f2;color:#111}
+header{background:#111;color:#fff}.hero{display:flex;max-width:1200px;margin:auto;gap:16px;padding:16px;align-items:center}
+.hero img{width:300px;height:170px;object-fit:cover;border-radius:16px;border:4px solid #FFD400}
+.hero h1{margin:0;font-size:36px}.hero h1 span{color:#FFD400}.wrap{max-width:1200px;margin:auto;padding:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;border:1px solid #ddd}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #ccc;margin:6px 0;font-size:16px}
+.btn{width:100%;padding:15px;border:0;border-radius:14px;font-weight:900;cursor:pointer;margin-top:8px}
+.green{background:#22c55e;color:#fff}.yellow{background:#FFD400}.grey{background:#333;color:#fff}.red{background:#ef4444;color:#fff}
+.blue{background:#3b82f6;color:#fff}.purple{background:#a855f7;color:#fff}.orange{background:#f97316;color:#fff}.black{background:#111;color:#fff}
+.muted{color:#666;font-size:14px}.hidden{display:none}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1;padding:14px;border:0;border-radius:12px;font-weight:900;min-width:90px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#f8f8f8;padding:12px;border-radius:12px;margin:7px 0;gap:8px}
+.q{display:flex;justify-content:space-between;background:#f8f8f8;padding:14px;border-radius:14px;margin:8px 0;border-left:6px solid #FFD400}.q.active{border-color:#22c55e;background:#e8f9ef}
+.big{font-size:56px;text-align:center;font-weight:900}.trav{display:flex;justify-content:center;gap:18px;align-items:center}.trav button{width:68px;height:68px;border-radius:50%;font-size:30px;border:0;font-weight:900}
+.stat{display:flex;gap:8px}.stat div{flex:1;background:#111;color:#fff;border-radius:14px;padding:14px;text-align:center}.stat b{font-size:22px;display:block;color:#FFD400}
+details{border:2px solid #eee;border-radius:14px;margin:10px 0;background:#fff}summary{padding:16px;font-weight:900;font-size:17px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary:after{content:"  ▼ tap to open/close";color:#888;font-size:13px}
+details[open] summary:after{content:"  ▲ tap to close"}.inside{padding:0 16px 16px}
+.seatPick{display:flex;gap:8px}.seatPick button{flex:1;padding:13px;border-radius:12px;border:2px solid #ddd;background:#fff;font-weight:900}.seatPick button.active{background:#111;color:#FFD400}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:1fr}.hero{flex-direction:column;text-align:center}.hero img{width:100%}}
+@media print{.no-print{display:none!important}}
+</style></head><body>
+<header><div class="hero">
+<img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=800&q=80">
+<div><span style="background:#FFD400;padding:6px 12px;border-radius:20px;font-weight:900;color:#111">🇿🇦 ALL TOWNS • ALL ASSOCIATIONS</span>
+<h1>TAXI<span>PRO-SA</span> v13</h1><p style="color:#ddd">Queue on top • Register in middle • PIN at bottom</p></div>
+<img src="https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=800&q=80">
+</div></header>
+
 <div class="wrap">
+<div class="card" style="background:#FFD400"><div class="stat">
+<div><b id="statQueue">0</b>IN QUEUE</div><div><b id="statDeparted">0</b>DEPARTED</div>
+<div><b id="statTrav">0</b>TRAVELLERS</div><div><b id="statActive">0</b>ACTIVE NOW</div></div></div>
 
-<div class="taxiGallery no-print">
-<figure><img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=500&q=80"><figcaption>🤍 13 SEATER</figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1557223562-6c77ef16210f?w=500&q=80"><figcaption>🤍 15 SEATER</figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&q=80"><figcaption>🤍 22 SEATER</figcaption></figure>
-</div>
-
-<div class="grid2">
-<div class="card no-print" style="background:#FFD400"><h3>📊 TODAY</h3><div class="stat"><div><b id="statQueue">0</b><span class="muted" style="color:#ddd">IN QUEUE</span></div><div><b id="statDeparted">0</b><span class="muted" style="color:#ddd">DEPARTED</span></div><div><b id="statTrav">0</b><span class="muted" style="color:#ddd">TRAVELLERS</span></div><div><b id="statActive">0</b><span class="muted" style="color:#ddd">ACTIVE NOW</span></div></div></div>
-<div class="card no-print" style="background:#111;color:#fff"><h3 style="color:#FFD400">✅ ADMIN - ACTIVE BY ASSOCIATION</h3><p style="color:#ddd">You see each Association separately. Who is working, who is sleeping, per Association. That is your power.</p><p style="color:#22c55e;font-weight:900">● LIVE • AUTO REFRESH 3 SEC</p></div>
-</div>
-
-<div id="login" class="card no-print">
+<!-- LOGIN -->
+<div id="login" class="card">
 <h2>👋 Who Are You?</h2>
 <div class="tabs">
 <button class="purple" onclick="setRole('admin')">👑 ADMIN</button>
 <button class="orange" onclick="setRole('association')">🏢 ASSOC</button>
 <button class="yellow" onclick="setRole('marshal')">🛑 MARSHAL</button>
 <button class="blue" onclick="setRole('owner')">🚕 OWNER</button>
-<button class="green" onclick="setRole('driver')">🧑 DRIVER</button>
-</div>
-<p class="muted" id="roleText">Demo PINs: Admin 9999, Assoc 8888, Marshal 2222, Owner 1111, Driver 3333 - Change after login</p>
-<div id="fieldAdmin" class="loginField hidden"><label>Admin Name</label><input id="adminName" placeholder="e.g. Sbu"><label>PIN</label><input id="adminPin" type="password" placeholder="PIN"></div>
-<div id="fieldAssoc" class="loginField hidden"><label>Select Your Association</label><select id="assocSelect"></select><label>Chairperson Name</label><input id="assocName" placeholder="e.g. Mr Nkosi"><label>PIN</label><input id="assocPin" type="password" placeholder="PIN"><p class="muted">Association has NO plate.</p></div>
-<div id="fieldMarshal" class="loginField hidden"><label>Marshal Name</label><input id="marshalName" placeholder="e.g. Joseph"><label>Rank</label><input id="marshalRank" placeholder="e.g. Mbombela Rank"><label>Association (which Assoc do you belong to?)</label><select id="marshalAssocSelect"></select><label>PIN</label><input id="marshalPin" type="password" placeholder="PIN"><p class="muted">Marshal belongs to ONE Association.</p></div>
-<div id="fieldOwner" class="loginField hidden"><label>Owner Name</label><input id="ownerName" placeholder="e.g. Sbu"><label>Association (which Assoc do you belong to?)</label><select id="ownerAssocSelect"></select><label>PIN</label><input id="ownerPin" type="password" placeholder="PIN"><p class="muted">Owner belongs to ONE Association.</p></div>
-<div id="fieldDriver" class="loginField hidden"><label>Your Taxi Plate ONLY</label><input id="driverPlate" placeholder="e.g. JHB 123 MP" style="text-transform:uppercase"><label>PIN</label><input id="driverPin" type="password" placeholder="PIN"><p id="driverPreview" style="font-weight:900;color:#16a34a"></p><p class="muted">Driver: Type ONLY plate. Association auto-fills from your registration.</p></div>
-<button class="btn black" onclick="login()">ENTER → 🚀</button>
+<button class="green" onclick="setRole('driver')">🧑 DRIVER</button></div>
+<p class="muted" id="roleText">Tap your role. PINs: Admin 9999 • Assoc 8888 • Marshal 2222 • Owner 1111 • Driver 3333</p>
+<div id="f-admin" class="hidden"><label>Admin Name</label><input id="adminName" value="Sbu"><label>PIN</label><input id="adminPin" type="tel" placeholder="9999"></div>
+<div id="f-association" class="hidden"><label>Select Association</label><select id="assocSelect"></select><label>Chairperson Name</label><input id="assocName" placeholder="e.g. Mr Nkosi"><label>PIN</label><input id="assocPin" type="tel" placeholder="8888"></div>
+<div id="f-marshal" class="hidden"><label>Marshal Name</label><input id="marshalName" placeholder="Joseph"><label>Association</label><select id="marshalAssoc"></select><label>PIN</label><input id="marshalPin" type="tel" placeholder="2222"></div>
+<div id="f-owner" class="hidden"><label>Owner Name</label><input id="ownerName" placeholder="Sbu"><label>Association</label><select id="ownerAssoc"></select><label>PIN</label><input id="ownerPin" type="tel" placeholder="1111"></div>
+<div id="f-driver" class="hidden"><label>Taxi Plate ONLY</label><input id="driverPlate" placeholder="JHB 123 MP" style="text-transform:uppercase"><label>PIN</label><input id="driverPin" type="tel" placeholder="3333"><p id="driverPreview" style="font-weight:900;color:green"></p></div>
+<p id="loginError" style="color:red;font-weight:900"></p>
+<button class="btn black" onclick="login()">ENTER →</button>
+<button class="btn red" onclick="if(confirm('Clear old broken data and start fresh?')){Object.keys(localStorage).filter(k=>k.startsWith('tp')).forEach(k=>localStorage.removeItem(k));location.reload()}">🧹 FIX LOGIN - CLEAR OLD DATA</button>
 </div>
 
 <div id="app" class="hidden">
-<div class="card no-print">
-<h3 id="welcome">Welcome</h3><p class="muted" id="welcomeSub"></p><p class="muted" id="myRoutesLabel"></p><p id="myActiveLabel" style="font-weight:900;color:#16a34a"></p><p class="muted" id="myAssocLabel" style="font-weight:900"></p>
-<div style="background:#f8f8f8;padding:14px;border-radius:14px;margin-top:10px">
-<h3 style="margin:0">🔐 CHANGE MY PIN</h3>
-<input id="oldPinInput" type="password" placeholder="Old PIN">
-<input id="newPinInput" type="password" placeholder="New PIN - 4 digits">
-<input id="newPinConfirm" type="password" placeholder="Confirm New PIN">
-<button class="btn purple" onclick="changeMyPin()">CHANGE MY PIN →</button>
-<p class="muted" id="pinMsg"></p>
-</div>
-<button class="btn grey" onclick="logout()">Logout</button>
-</div>
+<div class="card"><h3 id="welcome"></h3><p class="muted" id="welcomeSub"></p></div>
 
-<!-- ADMIN - ACTIVE BY ASSOCIATION - THE MAIN NEW FEATURE -->
-<div id="adminActiveBox" class="card hidden no-print" style="border:3px solid #a855f7">
-<h2>👑 ADMIN - ACTIVE BY ASSOCIATION</h2>
-<p class="muted">Each Association is a separate card. You see its Marshal, Owners, Drivers, who is active, who is offline, who is in queue. If Association doesn't pay, you block whole card.</p>
-<div id="adminByAssoc"></div>
-</div>
-
-<!-- NORMAL ACTIVE BOARD - For Association / Marshal / Owner -->
-<div class="card no-print" style="border:3px solid #22c55e">
-<h2>🟢 WHO IS ACTIVE NOW? <span id="activeBoardAssoc"></span></h2>
-<p class="muted">🟢 Active = last 5 mins • 🟡 Away = last 30 mins • 🔴 Offline = 1hr+ • ⚪ Never</p>
-<div class="grid3">
-<div><b>Active Now: <span id="activeNowCount">0</span></b><div id="activeList"></div></div>
-<div><b>Drivers Status</b><div id="driverActiveList"></div></div>
-<div><b>Marshals & Owners</b><div id="staffActiveList"></div></div>
-</div>
-</div>
-
+<!-- ===== TOP: IMPORTANT ===== -->
 <div class="grid2">
-<div id="adminBox" class="card hidden no-print" style="border:3px solid #a855f7">
-<h2>👑 ADMIN - YOU, SBU - MONEY</h2>
-<div class="stat"><div><b id="adminEarn">R0</b><span class="muted" style="color:#ddd">COMMISSION</span></div><div><b id="adminSubs">R0</b><span class="muted" style="color:#ddd">ASSOC SUBS</span></div><div><b id="adminTotal">R0</b><span class="muted" style="color:#ddd">TOTAL</span></div></div>
-<p class="muted">Assoc pays R <input id="setSub" type="number" value="2500"> / mo • Comm R <input id="setComm" type="number" value="1"> per traveller</p>
-<button class="btn purple" onclick="saveAdmin()">💾 SAVE YOUR PRICE</button>
-<h3>🏢 REGISTER ASSOCIATION + ROUTES</h3>
-<input id="newAssocName" placeholder="Association Name - Any Town">
-<input id="newAssocRank" placeholder="Rank - e.g. Park Station">
-<input id="newAssocChair" placeholder="Chairperson + Phone">
-<label class="muted">Tick routes:</label><div id="assocRouteChecks"></div>
-<button class="btn purple" onclick="addAssociation()">+ REGISTER ASSOCIATION</button>
-<div id="assocList"></div>
-<h3>🛣️ ROUTES</h3>
-<div id="routeList"></div>
-<input id="newRouteName" placeholder="New Route e.g. Johannesburg → Soweto">
-<input id="newRouteFare" type="number" placeholder="Fare R">
-<select id="newRouteType"><option value="local">Local</option><option value="long">Long Distance</option></select>
-<button class="btn blue" onclick="addRoute()">+ ADD ROUTE</button>
-</div>
-
-<div id="assocBox" class="card hidden no-print" style="border:3px solid #f97316">
-<h2>🏢 ASSOCIATION - My People Only</h2>
-<p class="muted" id="assocMyPeopleLabel"></p>
-<h3>Register Marshal + Routes + Association</h3>
-<input id="aMarshalName" placeholder="Marshal Name">
-<input id="aMarshalPhone" placeholder="Phone">
-<label class="muted">Marshal's Association:</label><select id="aMarshalAssoc"></select>
-<label class="muted">Marshal's Routes:</label><div id="marshalRouteChecks"></div>
-<button class="btn orange" onclick="addMarshal()">+ REGISTER MARSHAL WITH ASSOCIATION</button>
-<div id="marshalList"></div>
-<h3>Register Owner + Association</h3>
-<input id="aOwnerName" placeholder="Owner Name">
-<input id="aOwnerPhone" placeholder="Phone">
-<label class="muted">Owner's Association:</label><select id="aOwnerAssoc"></select>
-<label class="muted">Owner's Routes:</label><div id="ownerRouteChecks"></div>
-<button class="btn orange" onclick="addOwner()">+ REGISTER OWNER WITH ASSOCIATION</button>
-<div id="ownerListAssoc"></div>
-</div>
-</div>
-
-<div class="grid2">
-<div id="ownerBox" class="card hidden no-print" style="border:2px solid #3b82f6">
-<h2>🚕 OWNER - Register Driver</h2>
-<input id="oDriver" placeholder="Driver Name">
-<input id="oPlate" placeholder="Plate">
-<input id="oPhone" placeholder="Phone">
-<label class="muted">Driver's Association (auto = your Association):</label><input id="oDriverAssoc" readonly>
-<label class="muted">Driver's Route:</label><select id="oDriverRoute"></select>
-<label class="muted">Taxi Type:</label>
-<div class="seatPick"><button onclick="pickSeat('owner',13,this)">13 SEATER</button><button onclick="pickSeat('owner',15,this)" class="active">15 SEATER</button><button onclick="pickSeat('owner',22,this)">22 SEATER</button></div>
-<button class="btn blue" onclick="ownerRegisterDriver()">+ REGISTER DRIVER - PENDING</button>
-<p class="muted">Selected: <b id="ownerSeatsLabel">15</b> seater</p>
-</div>
-
-<div id="marshalBox" class="card hidden no-print" style="border:3px solid #FFD400">
-<h2>🛑 MARSHAL - Approve Drivers</h2>
-<p class="muted" id="marshalRoutesInfo"></p>
-<div id="pendingList"></div>
-<div id="approvedList"></div>
-<h3>Register Driver</h3>
-<input id="rDriver" placeholder="Driver Name">
-<input id="rPlate" placeholder="Plate">
-<input id="rOwner" placeholder="Owner Name">
-<label class="muted">Driver's Association:</label><input id="rDriverAssoc" readonly>
-<select id="rDriverRoute"></select>
-<label class="muted">Taxi Type:</label>
-<div class="seatPick"><button onclick="pickSeat('marshal',13,this)">13 SEATER</button><button onclick="pickSeat('marshal',15,this)" class="active">15 SEATER</button><button onclick="pickSeat('marshal',22,this)">22 SEATER</button></div>
-<button class="btn yellow" onclick="marshalRegisterDriver()">+ REGISTER + APPROVE</button>
-</div>
-</div>
-
-<div id="driverView" class="card hidden no-print" style="border:3px solid #22c55e">
-<h2>🧑 DRIVER - LIVE LOADING</h2>
-<div style="text-align:center"><div class="big" id="myPos">#-</div><p id="myWait">--</p><p>Plate: <b id="myPlate"></b> • Driver: <b id="myDriverName"></b> • Seats: <b id="mySeats"></b> • Assoc: <b id="myDriverAssoc"></b></p><p id="myStatus" style="font-weight:900"></p><p id="myRouteInfo"></p></div>
-<div style="background:#e8f9ef;border:2px solid #22c55e;border-radius:16px;padding:16px;margin-top:12px;text-align:center">
-<h3 style="margin:0">👥 LIVE - PASSENGERS IN YOUR TAXI</h3>
-<div style="font-size:54px;font-weight:900;line-height:1.1"><span id="driverTravCount">0</span> / <span id="driverTravMax">15</span></div>
-<p id="driverTravMsg" style="font-weight:800;margin:6px 0">Waiting...</p>
-<div style="background:#ddd;border-radius:20px;height:22px;overflow:hidden;margin:8px 0"><div id="driverProgress" style="background:#22c55e;height:100%;width:0%"></div></div>
-<p class="muted" id="driverSeatsLeft">-- seats left</p><p class="muted" id="driverLoadingWho">--</p>
-</div>
-<button class="btn yellow" onclick="joinQueue()">JOIN MY ROUTE QUEUE</button>
-</div>
-
-<div class="grid2">
-<div class="card">
-<h2>🚖 Live Queue - <span id="currentRouteLabel">Mbombela → White River</span></h2>
-<label class="muted no-print">Your Routes Only:</label><select id="routeSelect" onchange="changeRoute()" class="no-print"></select>
-<p class="muted">Fare: <b id="currentFare">R35</b> • <span id="queueCount">0</span> in queue • <span id="departedCount">0</span> departed • <b id="routeType">Local</b></p>
-<p class="muted">Marshals on route: <span id="marshalsOnRoute"></span></p>
+<div class="card"><h2>🚖 1. LIVE QUEUE</h2>
+<select id="routeSelect" onchange="currentRoute=this.value;render()"></select>
+<p class="muted">Fare <b id="currentFare"></b> • <span id="queueCount">0</span> in queue</p>
 <div id="queueList"></div>
-<div id="addBox" class="hidden no-print">
-<input id="newPlate" placeholder="Type Plate" oninput="autoFill()">
-<p id="autoFillMsg" class="muted"></p>
-<input id="newDriver" placeholder="Driver - auto fills" readonly>
-<button class="btn green" onclick="addTaxi()">+ ADD TAXI TO QUEUE</button>
-</div>
+<div id="addBox" class="hidden"><input id="newPlate" placeholder="Type Plate e.g. JHB 123 MP" oninput="autoFill()">
+<p class="muted" id="autoFillMsg"></p><button class="btn green" onclick="addTaxi()">+ ADD TAXI TO QUEUE</button></div>
+<div id="driverView" class="hidden" style="text-align:center;background:#e8f9ef;padding:14px;border-radius:14px">
+<div class="big" id="myPos">#-</div><p id="myWait"></p>
+<h3>👥 LIVE PASSENGERS: <span id="driverTravCount">0</span>/<span id="driverTravMax">15</span></h3>
+<div style="background:#ddd;height:20px;border-radius:20px;overflow:hidden"><div id="driverProgress" style="background:#22c55e;height:100%;width:0%"></div></div>
+<p class="muted" id="driverSeatsLeft"></p>
+<button class="btn yellow" onclick="joinQueue()">JOIN QUEUE</button></div>
 </div>
 
-<div id="travCard" class="card">
-<h2>👥 Count Travellers - Marshal Only</h2>
+<div class="card"><h2>👥 2. COUNT TRAVELLERS</h2>
 <p class="muted" id="frontTaxi">No taxi loading</p>
-<p class="muted">Taxi Type: <b id="frontSeats">15 SEATER</b></p>
-<div class="seatPick no-print"><button onclick="setFrontSeats(13,this)">13</button><button onclick="setFrontSeats(15,this)" class="active">15</button><button onclick="setFrontSeats(22,this)">22</button></div>
-<div class="trav no-print"><button style="background:#ef4444;color:#fff" onclick="changeTrav(-1)">-</button><div><div class="big" id="travCount" style="font-size:56px">0</div><div class="muted">/ <span id="maxSeatsLabel">15</span> seats • <span id="seatsLeft">15 left</span></div></div><button style="background:#22c55e;color:#fff" onclick="changeTrav(1)">+</button></div>
-<div style="background:#e8f9ef;padding:12px;border-radius:12px;text-align:center"><b id="fullMsg">Empty - 15 seats left</b></div>
-<button class="btn green no-print" onclick="confirmDepart()">CONFIRM & DEPART →</button>
-<button class="btn grey no-print" onclick="undoLast()">↩ UNDO</button>
-<p class="muted no-print" id="travMsg"></p>
-</div>
-</div>
+<div class="seatPick"><button onclick="setSeats(13,this)">13</button><button class="active" onclick="setSeats(15,this)">15</button><button onclick="setSeats(22,this)">22</button></div>
+<div class="trav"><button style="background:#ef4444;color:#fff" onclick="changeTrav(-1)">-</button>
+<div><div class="big" id="travCount">0</div><p class="muted">/ <span id="maxSeats">15</span> seats</p></div>
+<button style="background:#22c55e;color:#fff" onclick="changeTrav(1)">+</button></div>
+<p id="fullMsg" style="text-align:center;font-weight:900"></p>
+<button class="btn green" onclick="depart()">CONFIRM & DEPART →</button>
+<button class="btn grey" onclick="undo()">↩ UNDO</button>
+</div></div>
 
-<div class="card">
-<h2>📋 LONG DISTANCE - Passenger Sheet</h2>
-<p class="muted">Current: <b id="sheetTaxi">No taxi</b></p>
-<div class="grid3 no-print">
-<input id="pName" placeholder="Passenger Full Name">
-<input id="pId" placeholder="ID / Passport">
-<input id="pPhone" placeholder="Phone">
-<input id="pDest" placeholder="Drop-off">
-<input id="pSeat" placeholder="Seat No">
-<button class="btn teal" onclick="addPassenger()">+ ADD PASSENGER</button>
-</div>
-<div id="passengerList"></div>
-<p><b>Total: <span id="pCount">0</span></b></p>
-<button class="btn grey no-print" onclick="clearPassengers()">Clear for Next Taxi</button>
-</div>
+<details open><summary>🟢 3. WHO IS ACTIVE - BY ASSOCIATION</summary><div class="inside" id="adminByAssoc"></div></details>
 
-<div class="card">
-<h2>🖨️ PRINT - PDF Manifests</h2>
-<div id="printArea">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2>TAXIPRO-SA - DAILY MANIFEST</h2><span style="background:#FFD400;padding:8px 14px;border-radius:20px;font-weight:900">🚖 MBOMBELA</span></div>
-<p id="printAssoc"></p><p id="printDate"></p><p id="printSummary"></p>
-<table border="1" cellpadding="6" cellspacing="0" style="width:100%;color:#000"><thead><tr><th>Time</th><th>Plate</th><th>Driver</th><th>Seats</th><th>Trav.</th><th>Total</th></tr></thead><tbody id="printTable"></tbody></table>
-<p id="printTotal" style="font-weight:900"></p>
-<h3>Passenger Sheet - <span id="printSheetTaxi"></span></h3>
-<table border="1" cellpadding="6" cellspacing="0" style="width:100%;color:#000"><thead><tr><th>#</th><th>Name</th><th>ID</th><th>Phone</th><th>Dest</th><th>Seat</th></tr></thead><tbody id="printPassengers"></tbody></table>
-<p style="font-size:12px">Marshal: __________ Assoc Chair: __________ Admin Sbu: __________ Driver: __________</p>
-</div>
-<button class="btn blue no-print" onclick="window.print()">📄 PRINT / SAVE AS PDF</button>
-</div>
-<div class="card no-print"><h3>📜 History</h3><div class="log" id="log"></div><button class="btn grey" onclick="clearAll()">Reset Demo</button></div>
-</div>
-</div>
+<!-- ===== MIDDLE: REGISTER - COLLAPSIBLE ===== -->
+<h2 style="margin-top:20px">📝 REGISTER MEMBERS</h2>
+<p class="muted">Tap a heading to open it, tap again to retract/close it.</p>
+
+<details id="boxAssocReg"><summary>🏢 Register Association + Route (Admin)</summary><div class="inside">
+<input id="newAssocName" placeholder="Association Name"><input id="newAssocRank" placeholder="Rank">
+<input id="newAssocChair" placeholder="Chairperson + Phone">
+<input id="newRouteName" placeholder="First Route e.g. Mbombela → White River">
+<input id="newRouteFare" type="number" placeholder="Fare R e.g. 35">
+<button class="btn purple" onclick="addAssociation()">+ REGISTER ASSOCIATION</button>
+<div id="assocList"></div></div></details>
+
+<details id="boxMarshalReg"><summary>🛑 Register Marshal</summary><div class="inside">
+<input id="aMarshalName" placeholder="Marshal Name"><input id="aMarshalPhone" placeholder="Phone">
+<label class="muted">Association</label><select id="aMarshalAssoc"></select>
+<label class="muted">Route</label><select id="aMarshalRoute"></select>
+<button class="btn orange" onclick="addMarshal()">+ REGISTER MARSHAL</button>
+<div id="marshalList"></div></div></details>
+
+<details id="boxOwnerReg"><summary>🚕 Register Owner</summary><div class="inside">
+<input id="aOwnerName" placeholder="Owner Name"><input id="aOwnerPhone" placeholder="Phone">
+<label class="muted">Association</label><select id="aOwnerAssoc"></select>
+<label class="muted">Route</label><select id="aOwnerRoute"></select>
+<button class="btn orange" onclick="addOwner()">+ REGISTER OWNER</button>
+<div id="ownerList"></div></div></details>
+
+<details id="boxDriverReg"><summary>🧑 Register Driver + Approve</summary><div class="inside">
+<input id="dName" placeholder="Driver Name"><input id="dPlate" placeholder="Plate">
+<input id="dOwner" placeholder="Owner Name"><input id="dPhone" placeholder="Phone">
+<label class="muted">Association</label><select id="dAssoc"></select>
+<label class="muted">Route</label><select id="dRoute"></select>
+<div class="seatPick"><button onclick="pickSeat(13,this)">13 SEATER</button><button class="active" onclick="pickSeat(15,this)">15 SEATER</button><button onclick="pickSeat(22,this)">22 SEATER</button></div>
+<button class="btn blue" onclick="addDriver()">+ REGISTER DRIVER</button>
+<p class="muted" id="regMsg"></p>
+<h3>⏳ Pending Approval</h3><div id="pendingList"></div>
+<h3>✅ Approved Drivers</h3><div id="approvedList"></div></div></details>
+
+<details><summary>📋 Long Distance Passenger Sheet</summary><div class="inside">
+<div class="grid3"><input id="pName" placeholder="Passenger Name"><input id="pId" placeholder="ID">
+<input id="pPhone" placeholder="Phone"><input id="pDest" placeholder="Drop-off"><input id="pSeat" placeholder="Seat">
+<button class="btn blue" onclick="addPassenger()">+ ADD PASSENGER</button></div>
+<div id="passengerList"></div></div></details>
+
+<!-- ===== BOTTOM: LESS IMPORTANT ===== -->
+<details><summary>🖨️ Print / PDF Manifest</summary><div class="inside">
+<div id="printArea"></div><button class="btn blue" onclick="window.print()">PRINT / SAVE PDF</button></div></details>
+
+<details><summary>🔐 Change My PIN</summary><div class="inside">
+<input id="oldPin" type="tel" placeholder="Old PIN"><input id="newPin" type="tel" placeholder="New PIN 4 digits">
+<input id="newPin2" type="tel" placeholder="Confirm New PIN">
+<button class="btn purple" onclick="changePin()">CHANGE PIN</button><p id="pinMsg" class="muted"></p></div></details>
+
+<details><summary>📜 History</summary><div class="inside"><div id="log" class="muted"></div></div></details>
+<button class="btn grey" onclick="location.reload()">Logout</button>
+</div></div>
 
 <script>
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_KEY = "YOUR_ANON_KEY";
-let userPins = JSON.parse(localStorage.getItem('tp_pins')||'{"admin":"9999","association":"8888","marshal":"2222","owner":"1111","driver":"3333"}');
-let activeMap = JSON.parse(localStorage.getItem('tp_active')||'{}');
-function markActive(key){ activeMap[key]=Date.now(); localStorage.setItem('tp_active',JSON.stringify(activeMap)); }
-function getActiveStatus(key){
-  let t=activeMap[key]; if(!t) return {label:'⚪ Never logged in',color:'#999',dot:'#999',active:false};
-  let diff=(Date.now()-t)/1000/60;
-  if(diff<5) return {label:'🟢 ACTIVE NOW - '+Math.floor(diff)+' min ago',color:'#16a34a',dot:'#22c55e',active:true};
-  if(diff<30) return {label:'🟡 AWAY - '+Math.floor(diff)+' min ago',color:'#d97706',dot:'#facc15',active:false};
-  if(diff<1440) return {label:'🔴 OFFLINE - '+Math.floor(diff/60)+' hrs ago',color:'#dc2626',dot:'#ef4444',active:false};
-  return {label:'🔴 OFFLINE - '+Math.floor(diff/1440)+' days ago',color:'#dc2626',dot:'#ef4444',active:false};
-}
-function changeMyPin(){
-  let oldP=document.getElementById('oldPinInput').value, newP=document.getElementById('newPinInput').value, conf=document.getElementById('newPinConfirm').value;
-  let key = role==='driver' ? 'driver_'+currentPlate : role+'_'+currentUser.toLowerCase();
-  let currentPin = userPins[key] || userPins[role] || '';
-  if(oldP!==currentPin){ document.getElementById('pinMsg').innerText='❌ Wrong Old PIN!'; document.getElementById('pinMsg').style.color='red'; return; }
-  if(newP.length!==4 || isNaN(newP)){ document.getElementById('pinMsg').innerText='❌ New PIN must be 4 numbers'; document.getElementById('pinMsg').style.color='red'; return; }
-  if(newP!==conf){ document.getElementById('pinMsg').innerText='❌ PINs do not match!'; document.getElementById('pinMsg').style.color='red'; return; }
-  userPins[key]=newP; userPins[role]=newP; localStorage.setItem('tp_pins',JSON.stringify(userPins));
-  document.getElementById('pinMsg').innerText='✅ PIN CHANGED to '+newP+'. Remember it.'; document.getElementById('pinMsg').style.color='green';
-  addLog('🔐 '+currentUser+' changed PIN'); alert('PIN changed to '+newP);
-}
-function resetPinFor(targetRole, targetName){
-  if(role!=='admin' && role!=='association' && role!=='marshal'){ alert('Only Admin / Assoc / Marshal can reset'); return; }
-  if(!confirm('Reset PIN for '+targetName+' to default?')) return;
-  let defaults={admin:'9999',association:'8888',marshal:'2222',owner:'1111',driver:'3333'};
-  userPins[targetRole+'_'+targetName.toLowerCase()]=defaults[targetRole]; userPins[targetRole]=defaults[targetRole];
-  localStorage.setItem('tp_pins',JSON.stringify(userPins));
-  addLog('🔐 '+currentUser+' RESET PIN for '+targetName); alert('PIN reset to '+defaults[targetRole]+' for '+targetName);
-}
-let role='', currentUser='', currentPlate='', currentRoute='Mbombela → White River', myRoutes=[], myAssoc='';
-let adminSettings = JSON.parse(localStorage.getItem('tp_admin')||'{"sub":2500,"comm":1}');
-let associations = JSON.parse(localStorage.getItem('tp_assocs')||'[{"name":"Mbombela Taxi Association","rank":"Mbombela Rank","chair":"Mr Nkosi","fee":2500,"blocked":false,"routes":["Mbombela → White River","Mbombela → KaNyamazane"]},{"name":"Johannesburg Taxi Association","rank":"Park Station","chair":"Mr Dube","fee":2500,"blocked":false,"routes":["Johannesburg → Soweto","Johannesburg → Pretoria"]}]');
-let marshals = JSON.parse(localStorage.getItem('tp_marshals')||'[{"name":"Joseph","phone":"073 555 1111","rank":"Mbombela","assoc":"Mbombela Taxi Association","routes":["Mbombela → White River"],"blocked":false},{"name":"Petrus","phone":"082 222 3333","rank":"Mbombela","assoc":"Mbombela Taxi Association","routes":["Mbombela → White River"],"blocked":false},{"name":"Thabo Marshal","phone":"082 111 9999","rank":"Park Station","assoc":"Johannesburg Taxi Association","routes":["Johannesburg → Soweto"],"blocked":false}]');
-let owners = JSON.parse(localStorage.getItem('tp_owners')||'[{"name":"Sbu","phone":"071 000 1111","assoc":"Mbombela Taxi Association","routes":["Mbombela → White River"],"blocked":false},{"name":"Dube","phone":"071 222 3333","assoc":"Johannesburg Taxi Association","routes":["Johannesburg → Soweto"],"blocked":false}]');
-let routes = JSON.parse(localStorage.getItem('tp_routes')||'[{"name":"Mbombela → White River","fare":35,"type":"local","blocked":false},{"name":"Mbombela → KaNyamazane","fare":25,"type":"local","blocked":false},{"name":"Johannesburg → Soweto","fare":30,"type":"local","blocked":false},{"name":"Johannesburg → Pretoria","fare":60,"type":"local","blocked":false},{"name":"Mbombela → Johannesburg","fare":250,"type":"long","blocked":false}]');
-let drivers = JSON.parse(localStorage.getItem('tp_drivers')||'[{"driver":"Sipho","plate":"JHB 123 MP","owner":"Sbu","phone":"071 123 4567","assoc":"Mbombela Taxi Association","route":"Mbombela → White River","seats":15,"status":"approved","blocked":false},{"driver":"Thabo","plate":"ND 456 MP","owner":"Sbu","phone":"082 987 6543","assoc":"Mbombela Taxi Association","route":"Mbombela → White River","seats":22,"status":"pending","blocked":false},{"driver":"Lucky","plate":"MP 777 GP","owner":"Sbu","phone":"073 111 2222","assoc":"Mbombela Taxi Association","route":"Mbombela → KaNyamazane","seats":13,"status":"approved","blocked":false},{"driver":"Kabelo","plate":"JHB 999 GP","owner":"Dube","phone":"083 444 5555","assoc":"Johannesburg Taxi Association","route":"Johannesburg → Soweto","seats":15,"status":"approved","blocked":false}]');
-let queue = JSON.parse(localStorage.getItem('tp_queue')||'[]');
-let departed = JSON.parse(localStorage.getItem('tp_departed')||'[]');
-let passengers = JSON.parse(localStorage.getItem('tp_pass')||'[]');
-let history = JSON.parse(localStorage.getItem('tp_log')||'[]');
-let trav=0, lastAction=null, loginAttempts=0, selectedSeatsOwner=15, selectedSeatsMarshal=15, frontSeats=15;
-function pickSeat(who,n,btn){ if(who==='owner'){selectedSeatsOwner=n; document.getElementById('ownerSeatsLabel').innerText=n;} else {selectedSeatsMarshal=n;} btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
-function setFrontSeats(n,btn){ frontSeats=n; document.getElementById('frontSeats').innerText=n+' SEATER'; document.getElementById('maxSeatsLabel').innerText=n; if(trav>n) trav=n; document.getElementById('travCount').innerText=trav; updateSeatMsg(); if(btn){ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); } }
-function updateSeatMsg(){ let left=frontSeats-trav; document.getElementById('seatsLeft').innerText=left+' left'; document.getElementById('fullMsg').innerText= trav>=frontSeats? '✅ FULL - '+frontSeats+'/'+frontSeats+' - Ready!' : trav===0? 'Empty - '+frontSeats+' seats left' : trav+' loaded - '+left+' seats left'; }
-document.getElementById('driverPlate').addEventListener('input', function(){ let p=this.value.toUpperCase(); let f=drivers.find(d=>d.plate===p); document.getElementById('driverPreview').innerText=f? '✅ Hello '+f.driver+' - '+f.seats+' SEATER - Assoc: '+f.assoc+' - Route: '+f.route+' - '+f.status.toUpperCase() : p.length>3? '❌ Plate not found' : ''; });
-function save(){ localStorage.setItem('tp_admin',JSON.stringify(adminSettings)); localStorage.setItem('tp_assocs',JSON.stringify(associations)); localStorage.setItem('tp_marshals',JSON.stringify(marshals)); localStorage.setItem('tp_owners',JSON.stringify(owners)); localStorage.setItem('tp_routes',JSON.stringify(routes)); localStorage.setItem('tp_drivers',JSON.stringify(drivers)); localStorage.setItem('tp_queue',JSON.stringify(queue)); localStorage.setItem('tp_departed',JSON.stringify(departed)); localStorage.setItem('tp_pass',JSON.stringify(passengers)); localStorage.setItem('tp_log',JSON.stringify(history)); render(); }
-function addLog(m){ history.unshift(new Date().toLocaleTimeString()+' - '+m+' • by '+currentUser+' ('+role+')'); save(); }
-function setRole(r){
-  role=r; ['fieldAdmin','fieldAssoc','fieldMarshal','fieldOwner','fieldDriver'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-  if(r==='admin') document.getElementById('fieldAdmin').classList.remove('hidden');
-  if(r==='association') document.getElementById('fieldAssoc').classList.remove('hidden');
-  if(r==='marshal') document.getElementById('fieldMarshal').classList.remove('hidden');
-  if(r==='owner') document.getElementById('fieldOwner').classList.remove('hidden');
-  if(r==='driver') document.getElementById('fieldDriver').classList.remove('hidden');
-  document.getElementById('roleText').innerText='You are: '+r.toUpperCase()+' - PIN: '+(userPins[r]||'');
-  let assocOpts=associations.map(a=>`<option>${a.name}</option>`).join('');
-  ['assocSelect','marshalAssocSelect','ownerAssocSelect','aMarshalAssoc','aOwnerAssoc'].forEach(id=>{ let el=document.getElementById(id); if(el) el.innerHTML=assocOpts; });
-}
-function getChecks(id){ return Array.from(document.querySelectorAll('#'+id+' input:checked')).map(c=>c.value); }
-function renderChecks(){ let html=routes.map(r=>`<label style="display:block;background:#f8f8f8;padding:10px;border-radius:10px;margin:4px 0"><input type="checkbox" value="${r.name}" style="width:auto;margin-right:8px"> ${r.name} - R${r.fare}</label>`).join(''); ['assocRouteChecks','marshalRouteChecks','ownerRouteChecks'].forEach(x=>{ let el=document.getElementById(x); if(el) el.innerHTML=html; }); let opts=routes.map(r=>`<option>${r.name}</option>`).join(''); ['oDriverRoute','rDriverRoute'].forEach(x=>{ let el=document.getElementById(x); if(el) el.innerHTML=opts; }); }
-function saveAdmin(){ adminSettings.sub=+document.getElementById('setSub').value; adminSettings.comm=+document.getElementById('setComm').value; addLog('ADMIN changed price'); save(); }
-function addAssociation(){ let n=document.getElementById('newAssocName').value, r=document.getElementById('newAssocRank').value, c=document.getElementById('newAssocChair').value, rs=getChecks('assocRouteChecks'); if(!n||rs.length===0){alert('Need name + route');return;} associations.push({name:n,rank:r,chair:c,fee:adminSettings.sub,blocked:false,routes:rs}); addLog('ADMIN registered Association '+n+' routes: '+rs.join(', ')); save(); setRole('association'); }
-function toggleAssoc(name){ let a=associations.find(x=>x.name===name); a.blocked=!a.blocked; if(a.blocked) queue=queue.filter(q=>{ let d=drivers.find(dd=>dd.plate===q.plate); return d?.assoc!==name; }); addLog('ADMIN '+(a.blocked?'BLOCKED WHOLE ASSOCIATION '+name:'UNBLOCKED '+name)); save(); }
-function addRoute(){ let n=document.getElementById('newRouteName').value, f=+document.getElementById('newRouteFare').value||35, t=document.getElementById('newRouteType').value; if(!n) return; routes.push({name:n,fare:f,type:t,blocked:false}); addLog('ADMIN added route '+n); save(); }
-function toggleRoute(name){ let r=routes.find(x=>x.name===name); r.blocked=!r.blocked; addLog('ADMIN '+(r.blocked?'BLOCKED':'UNBLOCKED')+' route '+name); save(); }
-function addMarshal(){ let n=document.getElementById('aMarshalName').value, p=document.getElementById('aMarshalPhone').value, assoc=document.getElementById('aMarshalAssoc').value, rs=getChecks('marshalRouteChecks'); if(!n||rs.length===0){alert('Marshal needs name + routes');return;} marshals.push({name:n,phone:p,rank:associations.find(a=>a.name===assoc)?.rank||'Mbombela',assoc:assoc,routes:rs,blocked:false}); addLog('ASSOC registered Marshal '+n+' for Assoc '+assoc+' routes: '+rs.join(', ')); save(); }
-function addOwner(){ let n=document.getElementById('aOwnerName').value, p=document.getElementById('aOwnerPhone').value, assoc=document.getElementById('aOwnerAssoc').value, rs=getChecks('ownerRouteChecks'); if(!n||rs.length===0){alert('Owner needs name + routes');return;} owners.push({name:n,phone:p,assoc:assoc,routes:rs,blocked:false}); addLog('ASSOC registered Owner '+n+' for Assoc '+assoc); save(); }
-function ownerRegisterDriver(){ let d=document.getElementById('oDriver').value, p=document.getElementById('oPlate').value.toUpperCase(), ph=document.getElementById('oPhone').value, rt=document.getElementById('oDriverRoute').value; if(!d||!p){alert('Need name + plate');return;} if(!myRoutes.includes(rt) && role!=='admin'){alert('⛔ Not your route!');return;} drivers.push({driver:d,plate:p,owner:currentUser,phone:ph,assoc:myAssoc||'Mbombela Taxi Association',route:rt,seats:selectedSeatsOwner,status:'pending',blocked:false}); addLog('OWNER registered driver '+d+' plate '+p+' Assoc '+myAssoc+' route '+rt+' '+selectedSeatsOwner+' seater - PENDING'); alert('PENDING. Marshal must approve.'); save(); }
-function marshalRegisterDriver(){ let d=document.getElementById('rDriver').value, p=document.getElementById('rPlate').value.toUpperCase(), o=document.getElementById('rOwner').value, rt=document.getElementById('rDriverRoute').value; if(!myRoutes.includes(rt) && role!=='admin'){alert('⛔ Not your route!');return;} drivers.push({driver:d,plate:p,owner:o,phone:'',assoc:myAssoc||'Mbombela Taxi Association',route:rt,seats:selectedSeatsMarshal,status:'approved',blocked:false}); addLog('MARSHAL registered + approved '+d+' plate '+p+' Assoc '+myAssoc+' route '+rt); save(); }
-function approveDriver(plate){ let d=drivers.find(x=>x.plate===plate); if(!myRoutes.includes(d.route) && role!=='admin'){alert('⛔ Not your route!');return;} d.status='approved'; addLog('MARSHAL APPROVED '+d.driver+' '+d.seats+' seater for '+d.route); save(); }
-function rejectDriver(plate){ let d=drivers.find(x=>x.plate===plate); d.status='rejected'; addLog('MARSHAL REJECTED '+d.driver); save(); }
-function toggleBlockDriver(plate){ let d=drivers.find(x=>x.plate===plate); d.blocked=!d.blocked; if(d.blocked) queue=queue.filter(q=>q.plate!==plate); addLog((d.blocked?'BLOCKED':'UNBLOCKED')+' driver '+d.driver); save(); }
-function login(){
-  let pin='';
-  if(role==='admin'){ currentUser=document.getElementById('adminName').value||'Sbu'; currentPlate='ADMIN - NO PLATE'; pin=document.getElementById('adminPin').value; myAssoc='ALL ASSOCIATIONS'; }
-  else if(role==='association'){ currentUser=document.getElementById('assocSelect').value; currentPlate='ASSOC - NO PLATE'; pin=document.getElementById('assocPin').value; myAssoc=currentUser; }
-  else if(role==='marshal'){ currentUser=document.getElementById('marshalName').value||'Joseph'; currentPlate='MARSHAL - NO PLATE - '+document.getElementById('marshalRank').value; pin=document.getElementById('marshalPin').value; myAssoc=document.getElementById('marshalAssocSelect').value || associations[0].name; }
-  else if(role==='owner'){ currentUser=document.getElementById('ownerName').value||'Owner'; currentPlate='OWNER - NO PLATE'; pin=document.getElementById('ownerPin').value; myAssoc=document.getElementById('ownerAssocSelect').value || associations[0].name; }
-  else if(role==='driver'){ currentPlate=(document.getElementById('driverPlate').value||'').toUpperCase(); pin=document.getElementById('driverPin').value; }
-  if(!role){alert('Pick role first');return;}
-  let userKey = role==='driver' ? 'driver_'+currentPlate : role+'_'+currentUser.toLowerCase();
-  let need = userPins[userKey] || userPins[role] || '9999';
-  if(pin!==need){ loginAttempts++; if(loginAttempts>=3){ alert('⛔ LOCKED 10 mins'); loginAttempts=0; } else alert('Wrong PIN - Attempt '+loginAttempts+'/3'); return; }
-  loginAttempts=0;
-  if(associations[0].blocked && role!=='admin' && role!=='association'){ alert('⛔ ASSOCIATION BLOCKED'); return; }
-  if(role==='admin'){ myRoutes=routes.map(r=>r.name); }
-  else if(role==='association'){ myRoutes=associations.find(a=>a.name===currentUser)?.routes || associations[0].routes; }
-  else if(role==='marshal'){ let m=marshals.find(x=>x.name.toLowerCase()===currentUser.toLowerCase()); myRoutes=m? m.routes : ['Mbombela → White River']; if(m) myAssoc=m.assoc; }
-  else if(role==='owner'){ let o=owners.find(x=>x.name.toLowerCase()===currentUser.toLowerCase()); myRoutes=o? o.routes : ['Mbombela → White River']; if(o) myAssoc=o.assoc; }
-  else if(role==='driver'){ let f=drivers.find(d=>d.plate===currentPlate); if(!f){alert('⛔ Plate NOT FOUND');return;} if(f.status!=='approved'){alert('⏳ PENDING - Marshal must approve');return;} if(f.blocked){alert('⛔ BLOCKED');return;} currentUser=f.driver; myAssoc=f.assoc; myRoutes=[f.route]; currentRoute=f.route; frontSeats=f.seats||15; }
-  if(myRoutes.length && !myRoutes.includes(currentRoute)) currentRoute=myRoutes[0];
-  markActive(userKey); markActive(role+'_'+currentUser.toLowerCase()); if(role==='driver') markActive('driver_'+currentPlate);
-  document.getElementById('login').classList.add('hidden'); document.getElementById('app').classList.remove('hidden');
-  document.getElementById('welcome').innerText='Hello '+currentUser+' ('+role.toUpperCase()+')';
-  document.getElementById('welcomeSub').innerText= role==='driver' ? 'Plate: '+currentPlate : 'No plate needed for '+role;
-  document.getElementById('myRoutesLabel').innerText='✅ YOUR ROUTES: '+myRoutes.join(' • ');
-  document.getElementById('myAssocLabel').innerText='🏢 YOUR ASSOCIATION: '+myAssoc;
-  document.getElementById('myActiveLabel').innerText='🟢 YOU ARE ACTIVE NOW';
-  document.getElementById('oDriverAssoc').value=myAssoc; document.getElementById('rDriverAssoc').value=myAssoc;
-  document.getElementById('assocMyPeopleLabel').innerText='Showing only people for: '+myAssoc;
-  document.getElementById('activeBoardAssoc').innerText=' - '+myAssoc;
-  if(role==='admin'){ document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('adminActiveBox').classList.remove('hidden'); }
-  if(role==='association'||role==='admin') document.getElementById('assocBox').classList.remove('hidden');
-  if(role==='owner'||role==='admin') document.getElementById('ownerBox').classList.remove('hidden');
-  if(role==='marshal'||role==='admin'||role==='association') document.getElementById('marshalBox').classList.remove('hidden');
-  if(role==='driver') document.getElementById('driverView').classList.remove('hidden');
-  if(role==='marshal'||role==='admin') document.getElementById('addBox').classList.remove('hidden');
-  if(role!=='marshal' && role!=='admin'){ document.getElementById('travMsg').innerText='Only Marshal can count.'; document.querySelectorAll('#travCard button').forEach(b=>{ if(b.innerText.includes('CONFIRM')||b.innerText.includes('UNDO')){b.disabled=true;b.style.opacity=.4;} }); }
-  document.getElementById('setSub').value=adminSettings.sub; document.getElementById('setComm').value=adminSettings.comm;
-  renderChecks(); render(); updateSeatMsg();
-}
-function logout(){ location.reload(); }
-function autoFill(){ let p=document.getElementById('newPlate').value.toUpperCase(); let f=drivers.find(d=>d.plate===p); if(f){ document.getElementById('newDriver').value=f.driver+' - '+f.seats+' SEATER'; document.getElementById('autoFillMsg').innerText='✅ '+f.driver+' • '+f.seats+' SEATER • Assoc: '+f.assoc+' • Route: '+f.route+' • '+(f.route!==currentRoute?'⛔ WRONG ROUTE':'')+' • '+(f.status!=='approved'?'⛔ NOT APPROVED':'Ready'); } else if(p.length>3){ document.getElementById('autoFillMsg').innerText='❌ NOT IN SYSTEM'; document.getElementById('newDriver').value=''; } }
-function joinQueue(){ let f=drivers.find(d=>d.plate===currentPlate); if(!f||f.status!=='approved'){alert('Not approved');return;} if(f.route!==currentRoute){alert('⛔ You belong to '+f.route);return;} if(queue.find(q=>q.plate===currentPlate)){alert('Already in queue');return;} lastAction={type:'join',plate:currentPlate}; queue.push({plate:currentPlate,driver:currentUser,route:currentRoute,seats:f.seats||15,assoc:f.assoc,time:new Date().toLocaleTimeString()}); markActive('driver_'+currentPlate); addLog(currentUser+' JOINED '+currentRoute); }
-function addTaxi(){ if(role!=='marshal' && role!=='admin'){alert('Only Marshal');return;} let p=document.getElementById('newPlate').value.toUpperCase(); let f=drivers.find(d=>d.plate===p); if(!f){alert('⛔ Rebel');return;} if(f.status!=='approved'){alert('⏳ PENDING');return;} if(f.route!==currentRoute){alert('⛔ WRONG ROUTE! Driver is '+f.route);return;} if(!myRoutes.includes(currentRoute)){alert('⛔ Not your route!');return;} if(queue.find(q=>q.plate===p)){alert('Already in queue');return;} lastAction={type:'add',plate:p}; queue.push({plate:p,driver:f.driver,route:currentRoute,seats:f.seats||15,assoc:f.assoc,time:new Date().toLocaleTimeString()}); markActive('driver_'+p); addLog('MARSHAL loaded '+p+' '+f.seats+' seater on '+currentRoute); document.getElementById('newPlate').value=''; document.getElementById('newDriver').value=''; }
-function changeTrav(n){ if(role!=='marshal' && role!=='admin'){alert('Only Marshal');return;} trav=Math.max(0,Math.min(frontSeats,trav+n)); document.getElementById('travCount').innerText=trav; updateSeatMsg(); save(); }
-function confirmDepart(){ if(role!=='marshal' && role!=='admin'){alert('Only Marshal');return;} if(!queue.length){alert('Empty');return;} let first=queue.find(q=>q.route===currentRoute); if(!first){alert('No taxi on this route');return;} queue=queue.filter(q=>q!==first); lastAction={type:'depart',taxi:first,trav:trav}; departed.push({...first,travellers:trav,departTime:new Date().toLocaleTimeString()}); addLog('DEPARTED '+first.plate+' '+trav+'/'+first.seats+' on '+first.route); trav=0; document.getElementById('travCount').innerText='0'; updateSeatMsg(); save(); }
-function undoLast(){ if(role!=='marshal' && role!=='admin'){alert('Only Marshal');return;} if(lastAction?.type==='depart' && departed.length>0){ let t=departed.pop(); queue.unshift(t); addLog('CORRECTED '+t.plate); } else { let t=queue.pop(); if(t) addLog('CORRECTED Removed '+t.plate); } lastAction=null; save(); }
-function changeRoute(){ let nr=document.getElementById('routeSelect').value; if(!myRoutes.includes(nr)){alert('⛔ Not your route!');return;} currentRoute=nr; let fq=queue.find(q=>q.route===currentRoute); if(fq){ frontSeats=fq.seats||15; document.getElementById('frontSeats').innerText=frontSeats+' SEATER'; document.getElementById('maxSeatsLabel').innerText=frontSeats; } render(); updateSeatMsg(); }
-function addPassenger(){ let n=document.getElementById('pName').value, id=document.getElementById('pId').value, ph=document.getElementById('pPhone').value, dest=document.getElementById('pDest').value, seat=document.getElementById('pSeat').value; if(!n){alert('Need name');return;} let taxi=queue.length? queue[0].plate : 'No taxi'; passengers.push({name:n,id:id,phone:ph,dest:dest||currentRoute,seat:seat||passengers.length+1,taxi:taxi}); addLog('Added passenger '+n); ['pName','pId','pPhone','pDest','pSeat'].forEach(x=>document.getElementById(x).value=''); save(); }
-function clearPassengers(){ if(confirm('Clear sheet?')){ passengers=[]; save(); } }
-function clearAll(){ if(confirm('Reset?')){ localStorage.clear(); location.reload(); } }
-function render(){
-  renderChecks();
-  let rt=routes.find(r=>r.name===currentRoute)||routes[0];
-  let totalTrav=departed.reduce((a,b)=>a+(b.travellers||0),0);
-  let adminEarn=totalTrav*adminSettings.comm; let subTotal=associations.filter(o=>!o.blocked).length*adminSettings.sub;
-  document.getElementById('adminEarn').innerText='R'+adminEarn; document.getElementById('adminSubs').innerText='R'+subTotal; document.getElementById('adminTotal').innerText='R'+(adminEarn+subTotal);
-  document.getElementById('statQueue').innerText=queue.length; document.getElementById('statDeparted').innerText=departed.length; document.getElementById('statTrav').innerText=totalTrav;
-  let activeKeys=Object.keys(activeMap).filter(k=> (Date.now()-activeMap[k])<5*60*1000);
-  document.getElementById('statActive').innerText=activeKeys.length;
-  document.getElementById('activeNowCount').innerText=activeKeys.length;
-  // ADMIN BY ASSOCIATION - THE KEY FEATURE
-  let byAssoc=document.getElementById('adminByAssoc'); byAssoc.innerHTML='';
-  associations.forEach(a=>{
-    let aMarshals=marshals.filter(m=>m.assoc===a.name);
-    let aOwners=owners.filter(o=>o.assoc===a.name);
-    let aDrivers=drivers.filter(d=>d.assoc===a.name);
-    let totalPeople=aMarshals.length+aOwners.length+aDrivers.length;
-    let activeCount=0;
-    aMarshals.forEach(m=>{ if(getActiveStatus('marshal_'+m.name.toLowerCase()).active) activeCount++; });
-    aOwners.forEach(o=>{ if(getActiveStatus('owner_'+o.name.toLowerCase()).active) activeCount++; });
-    aDrivers.forEach(d=>{ if(getActiveStatus('driver_'+d.plate).active) activeCount++; });
-    let aQueue=queue.filter(q=>q.assoc===a.name || aDrivers.find(d=>d.plate===q.plate));
-    let card=document.createElement('div'); card.className='assocCard';
-    card.innerHTML=`
-      <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🏢 ${a.name} • ${a.rank}</h3><span style="background:${a.blocked?'#ef4444':'#22c55e'};color:#fff;padding:6px 12px;border-radius:20px;font-weight:900">${a.blocked?'⛔ BLOCKED - RANK STOPPED':'✅ ACTIVE'}</span></div>
-      <p class="muted">${a.chair} • Pays R${a.fee}/mo • Routes: ${a.routes.join(', ')}</p>
-      <div class="stat"><div><b>${activeCount} / ${totalPeople}</b><span class="muted" style="color:#ddd">ACTIVE NOW</span></div><div><b>${aMarshals.length}</b><span class="muted" style="color:#ddd">MARSHALS</span></div><div><b>${aOwners.length}</b><span class="muted" style="color:#ddd">OWNERS</span></div><div><b>${aDrivers.length}</b><span class="muted" style="color:#ddd">DRIVERS</span></div><div><b>${aQueue.length}</b><span class="muted" style="color:#ddd">IN QUEUE</span></div></div>
-      <h4>🛑 Marshals - ${a.name}</h4>
-      ${aMarshals.map(m=>{ let st=getActiveStatus('marshal_'+m.name.toLowerCase()); return `<div class="row"><div><span class="dot" style="background:${st.dot}"></span> <b>${m.name}</b> • ${m.phone}<br><span class="muted" style="color:${st.color}">${st.label}</span> • Routes: ${m.routes.join(', ')}</div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('marshal','${m.name}')">RESET PIN</button></div>`; }).join('')||'<p class="muted">No marshals yet</p>'}
-      <h4>🚕 Owners - ${a.name}</h4>
-      ${aOwners.map(o=>{ let st=getActiveStatus('owner_'+o.name.toLowerCase()); return `<div class="row"><div><span class="dot" style="background:${st.dot}"></span> <b>${o.name}</b> • ${o.phone}<br><span class="muted" style="color:${st.color}">${st.label}</span></div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('owner','${o.name}')">RESET PIN</button></div>`; }).join('')||'<p class="muted">No owners yet</p>'}
-      <h4>🧑 Drivers - ${a.name}</h4>
-      ${aDrivers.map(d=>{ let st=getActiveStatus('driver_'+d.plate); let inQ=queue.findIndex(q=>q.plate===d.plate); return `<div class="row"><div><span class="dot" style="background:${st.dot}"></span> <b>${d.plate}</b> - ${d.driver} • ${d.seats} SEATER<br><span class="muted" style="color:${st.color}">${st.label}</span> • ${inQ>=0?'🟢 IN QUEUE #'+(inQ+1):'⚪ Not in queue'} • Route: ${d.route} • ${d.status.toUpperCase()}</div><div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('driver','${d.plate}')">RESET PIN</button> <button class="btn ${d.blocked?'green':'red'}" style="width:auto;padding:8px 10px" onclick="toggleBlockDriver('${d.plate}')">${d.blocked?'UNBLOCK':'BLOCK'}</button></div></div>`; }).join('')||'<p class="muted">No drivers yet</p>'}
-      <button class="btn ${a.blocked?'green':'red'}" onclick="toggleAssoc('${a.name}')">${a.blocked?'✅ UNBLOCK WHOLE ASSOCIATION':'⛔ BLOCK WHOLE ASSOCIATION'}</button>
-    `;
-    byAssoc.appendChild(card);
-  });
-  let al=document.getElementById('assocList'); al.innerHTML=''; associations.forEach(a=>{ let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>${a.name}</b> • ${a.rank}<br><span class="muted">${a.chair} • R${a.fee}/mo • ${a.blocked?'⛔ BLOCKED':'✅ Active'}</span></div><button class="btn ${a.blocked?'green':'red'}" style="width:auto;padding:10px 14px" onclick="toggleAssoc('${a.name}')">${a.blocked?'UNBLOCK':'BLOCK ALL'}</button>`; al.appendChild(div); });
-  let rl=document.getElementById('routeList'); rl.innerHTML=''; routes.forEach(r=>{ let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>${r.name}</b><br><span class="muted">R${r.fare} • ${r.type} • ${r.blocked?'⛔ BLOCKED':'✅ Active'}</span></div><button class="btn ${r.blocked?'green':'red'}" style="width:auto;padding:8px 10px" onclick="toggleRoute('${r.name}')">${r.blocked?'UNBLOCK':'BLOCK'}</button>`; rl.appendChild(div); });
-  // Association view: only MY association people
-  let myMarshals = role==='admin' ? marshals : marshals.filter(m=>m.assoc===myAssoc);
-  let myOwners = role==='admin' ? owners : owners.filter(o=>o.assoc===myAssoc);
-  let ml=document.getElementById('marshalList'); ml.innerHTML=''; myMarshals.forEach(m=>{ let st=getActiveStatus('marshal_'+m.name.toLowerCase()); let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>🛑 ${m.name}</b> • Assoc: ${m.assoc}<br><span class="muted">${m.phone} • <span style="color:${st.color}">${st.label}</span> • Routes: ${m.routes.join(', ')}</span></div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('marshal','${m.name}')">RESET PIN</button>`; ml.appendChild(div); });
-  let ol=document.getElementById('ownerListAssoc'); ol.innerHTML=''; myOwners.forEach(o=>{ let st=getActiveStatus('owner_'+o.name.toLowerCase()); let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>🚕 ${o.name}</b> • Assoc: ${o.assoc}<br><span class="muted">${o.phone} • <span style="color:${st.color}">${st.label}</span></span></div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('owner','${o.name}')">RESET PIN</button>`; ol.appendChild(div); });
-  let actEl=document.getElementById('activeList'); actEl.innerHTML=Object.keys(activeMap).filter(k=> role==='admin' || k.includes(myAssoc.toLowerCase()) || true).slice(0,10).map(k=>{ let st=getActiveStatus(k); return `<div class="row"><span><span class="dot" style="background:${st.dot}"></span> ${k}</span><span class="muted">${st.label}</span></div>`; }).join('')||'<p class="muted">No one active yet.</p>';
-  let driversForBoard = role==='admin' ? drivers : drivers.filter(d=>d.assoc===myAssoc);
-  let dAct=document.getElementById('driverActiveList'); dAct.innerHTML=driversForBoard.map(d=>{ let st=getActiveStatus('driver_'+d.plate); let inQ=queue.find(q=>q.plate===d.plate); return `<div class="row"><div><b>${d.plate}</b> - ${d.driver}<br><span class="muted" style="color:${st.color}">${st.label}</span> • ${inQ?'🟢 IN QUEUE': '⚪ Not in queue'} • Assoc: ${d.assoc}</div><button class="btn blue" style="width:auto;padding:8px 10px" onclick="resetPinFor('driver','${d.plate}')">RESET PIN</button></div>`; }).join('');
-  let sAct=document.getElementById('staffActiveList'); sAct.innerHTML=myMarshals.map(m=>{ let st=getActiveStatus('marshal_'+m.name.toLowerCase()); return `<div class="row"><span>🛑 ${m.name} - ${m.assoc}</span><span style="color:${st.color}">${st.label}</span></div>`; }).join('') + myOwners.map(o=>{ let st=getActiveStatus('owner_'+o.name.toLowerCase()); return `<div class="row"><span>🚕 ${o.name} - ${o.assoc}</span><span style="color:${st.color}">${st.label}</span></div>`; }).join('');
-  let pl=document.getElementById('pendingList'); pl.innerHTML='<h3>⏳ PENDING - Your Routes Only</h3>'; let pend=drivers.filter(d=>d.status==='pending' && (role==='admin'||myRoutes.includes(d.route)) && (role==='admin'||d.assoc===myAssoc)); pend.forEach(d=>{ let div=document.createElement('div'); div.className='row pending'; div.innerHTML=`<div><b>${d.plate}</b> - ${d.driver} • Assoc: ${d.assoc}<br><span class="muted">Owner: ${d.owner} • Route: ${d.route} • ${d.seats} SEATER</span></div><div><button class="btn green" style="width:auto;padding:10px 14px" onclick="approveDriver('${d.plate}')">✅ APPROVE</button> <button class="btn red" style="width:auto;padding:10px 14px" onclick="rejectDriver('${d.plate}')">❌ REJECT</button></div>`; pl.appendChild(div); }); if(!pend.length) pl.innerHTML+='<p class="muted">No pending for your routes.</p>';
-  let apl=document.getElementById('approvedList'); apl.innerHTML='<h3>✅ Approved - Your Routes</h3>'; drivers.filter(d=>d.status==='approved' && (role==='admin'||myRoutes.includes(d.route)) && (role==='admin'||d.assoc===myAssoc)).forEach(d=>{ let w=queue.findIndex(q=>q.plate===d.plate); let st=getActiveStatus('driver_'+d.plate); let div=document.createElement('div'); div.className='row'; div.innerHTML=`<div><b>${d.plate}</b> - ${d.driver} • Assoc: ${d.assoc}<br><span class="muted">Owner: ${d.owner} • Route: ${d.route} • ${d.seats} SEATER • <span style="color:${st.color}">${st.label}</span> • ${w>=0?'🟢 WORKING #'+(w+1):'⚪ Not in queue'}</span></div><button class="btn ${d.blocked?'green':'red'}" style="width:auto;padding:10px 14px" onclick="toggleBlockDriver('${d.plate}')">${d.blocked?'UNBLOCK':'BLOCK'}</button>`; apl.appendChild(div); });
-  let rs=document.getElementById('routeSelect'); rs.innerHTML=myRoutes.map(r=>`<option ${r===currentRoute?'selected':''}>${r}</option>`).join('');
-  let list=document.getElementById('queueList'); list.innerHTML=''; queue.filter(q=>q.route===currentRoute).forEach((q,i)=>{ let div=document.createElement('div'); div.className='q'+(i===0?' active':''); div.innerHTML=`<div><b>#${i+1} ${q.plate}</b> • ${q.seats||15} SEATER<br><span class="muted">${q.driver} • ${q.route} • Assoc: ${q.assoc||''}</span></div><span class="badge">${i===0?'LOADING':i+' ahead'}</span>`; list.appendChild(div); });
-  document.getElementById('queueCount').innerText=queue.filter(q=>q.route===currentRoute).length; document.getElementById('departedCount').innerText=departed.filter(d=>d.route===currentRoute).length;
-  document.getElementById('currentRouteLabel').innerText=currentRoute; document.getElementById('currentFare').innerText='R'+(rt?rt.fare:35); document.getElementById('routeType').innerText=rt&&rt.type==='long'?'🚌 LONG DISTANCE':'🚖 Local';
-  document.getElementById('marshalsOnRoute').innerText=marshals.filter(m=>m.routes.includes(currentRoute)).map(m=>m.name+' ('+m.assoc+')').join(' + ')||'No marshal';
-  document.getElementById('marshalRoutesInfo').innerText='Your Assoc: '+myAssoc+' • Your routes: '+myRoutes.join(', ');
-  let fq=queue.find(q=>q.route===currentRoute);
-  document.getElementById('frontTaxi').innerText=fq? fq.plate+' - '+fq.driver+' - '+fq.seats+' SEATER' : 'No taxi loading';
-  if(fq && frontSeats!==fq.seats){ frontSeats=fq.seats||15; document.getElementById('frontSeats').innerText=frontSeats+' SEATER'; document.getElementById('maxSeatsLabel').innerText=frontSeats; }
-  document.getElementById('sheetTaxi').innerText=fq? fq.plate+' - '+fq.seats+' SEATER' : 'No taxi';
-  let myIdx=queue.filter(q=>q.route===currentRoute).findIndex(q=>q.plate===currentPlate); let mf=drivers.find(d=>d.plate===currentPlate);
-  document.getElementById('myPos').innerText=myIdx===-1?'#-':'#'+(myIdx+1); document.getElementById('myWait').innerText=myIdx===-1?'Join queue':myIdx===0?'YOUR TURN':myIdx+' ahead'; document.getElementById('myPlate').innerText=currentPlate; document.getElementById('myDriverName').innerText=currentUser; document.getElementById('mySeats').innerText=mf? mf.seats+' SEATER' : ''; document.getElementById('myDriverAssoc').innerText=mf? mf.assoc : myAssoc;
-  document.getElementById('myStatus').innerText=mf? 'Status: '+mf.status.toUpperCase() : '';
-  document.getElementById('myRouteInfo').innerText=mf? 'Your Route: '+mf.route : '';
-  let myQueuePos = queue.filter(q=>q.route===currentRoute).findIndex(q=>q.plate===currentPlate);
-  let isLoading = queue.find(q=>q.route===currentRoute);
-  let mySeatsMax = mf?.seats || frontSeats || 15;
-  let driverTravEl = document.getElementById('driverTravCount');
-  if(driverTravEl){
-    document.getElementById('driverTravMax').innerText = mySeatsMax;
-    if(myQueuePos===0 && isLoading){ driverTravEl.innerText = trav; document.getElementById('driverTravMsg').innerText = trav>=mySeatsMax ? '✅ FULL! Ready!' : trav===0 ? 'Marshal starting...' : trav+' loaded...'; document.getElementById('driverProgress').style.width = (trav/mySeatsMax*100)+'%'; document.getElementById('driverSeatsLeft').innerText = (mySeatsMax-trav)+' seats left • R'+(trav*(rt?.fare||35))+' so far'; document.getElementById('driverLoadingWho').innerText = '🟢 YOU ARE LOADING NOW'; }
-    else if(myQueuePos>0){ driverTravEl.innerText = trav; document.getElementById('driverTravMsg').innerText = '⏳ '+isLoading.plate+' loading '+trav+' passengers'; document.getElementById('driverProgress').style.width = (trav/(isLoading.seats||15)*100)+'%'; document.getElementById('driverSeatsLeft').innerText = myQueuePos+' taxis ahead'; document.getElementById('driverLoadingWho').innerText = 'You are #'+(myQueuePos+1); }
-    else { driverTravEl.innerText = '0'; document.getElementById('driverTravMsg').innerText = 'Join queue to start'; document.getElementById('driverProgress').style.width = '0%'; document.getElementById('driverSeatsLeft').innerText = '-- seats left'; }
-  }
-  let pl2=document.getElementById('passengerList'); pl2.innerHTML=passengers.map((p,i)=>`<div class="row"><div><b>#${i+1} ${p.name}</b><br><span class="muted">ID: ${p.id} • ${p.phone} • To: ${p.dest} • Seat ${p.seat}</span></div></div>`).join('')||'<p class="muted">No passengers yet.</p>';
-  document.getElementById('pCount').innerText=passengers.length;
-  document.getElementById('printAssoc').innerText=associations[0].name+' • '+associations[0].rank;
-  document.getElementById('printDate').innerText=new Date().toDateString()+' • Route: '+currentRoute;
-  document.getElementById('printSummary').innerText=`Departed: ${departed.filter(d=>d.route===currentRoute).length} • Travellers: ${departed.filter(d=>d.route===currentRoute).reduce((a,b)=>a+(b.travellers||0),0)}`;
-  document.getElementById('printTable').innerHTML=departed.filter(d=>d.route===currentRoute).map(d=>`<tr><td>${d.departTime}</td><td>${d.plate}</td><td>${d.driver}</td><td>${d.seats||15}</td><td>${d.travellers}</td><td>R${(d.travellers||0)*(rt?rt.fare:35)}</td></tr>`).join('')||'<tr><td colspan=6>No departures</td></tr>';
-  document.getElementById('printTotal').innerText=`TOTAL: R${departed.filter(d=>d.route===currentRoute).reduce((a,b)=>a+(b.travellers||0),0)*(rt?rt.fare:35)}`;
-  document.getElementById('printSheetTaxi').innerText=fq? fq.plate : 'No taxi';
-  document.getElementById('printPassengers').innerHTML=passengers.map((p,i)=>`<tr><td>${i+1}</td><td>${p.name}</td><td>${p.id}</td><td>${p.phone}</td><td>${p.dest}</td><td>${p.seat}</td></tr>`).join('')||'<tr><td colspan=6>No passengers</td></tr>';
-  document.getElementById('log').innerHTML=history.map(h=>'<div>'+h+'</div>').join('')||'No activity';
-}
-renderChecks(); render(); updateSeatMsg();
-setInterval(()=>{ if(role){ markActive(role+'_'+currentUser.toLowerCase()); render(); } }, 3000);
-</script>
-</body>
-</html>
+// NEW clean storage - ignores old broken tp_ data that blocked login
+const K='tp13_';
+let pins=JSON.parse(localStorage.getItem(K+'pins')||'{"admin":"9999","association":"8888","marshal":"2222","owner":"1111","driver":"3333"}');
+let active=JSON.parse(localStorage.getItem(K+'active')||'{}');
+let associations=JSON.parse(localStorage.getItem(K+'assocs')||'[{"name":"Mbombela Taxi Association","rank":"Mbombela Rank","chair":"Mr Nkosi","blocked":false,"routes":["Mbombela → White River"]},{"name":"Johannesburg Taxi Association","rank":"Park Station","chair":"Mr Dube","blocked":false,"routes":["Johannesburg → Soweto"]}]');
+let routes=JSON.parse(localStorage.getItem(K+'routes')||'[{"name":"Mbombela → White River","fare":35},{"name":"Mbombela → KaNyamazane","fare":25},{"name":"Johannesburg → Soweto","fare":30},{"name":"Mbombela → Johannesburg","fare":250}]');
+let marshals=JSON.parse(localStorage.getItem(K+'marshals')||'[{"name":"Joseph","phone":"073 555 1111","assoc":"Mbombela Taxi Association","routes":["Mbombela → White River"]}]');
+let owners=JSON.parse(localStorage.getItem(K+'owners')||'[{"name":"Sbu","phone":"071 000 1111","assoc":"Mbombela Taxi Association","routes":["Mbombela → White River"]}]');
+let drivers=JSON.parse(localStorage.getItem(K+'drivers')||'[{"driver":"Sipho","plate":"JHB 123 MP","owner":"Sbu","assoc":"Mbombela Taxi Association","route":"Mbombela → White River","seats":15,"status":"approved","blocked":false},{"driver":"Thabo","plate":"ND 456 MP","owner":"Sbu","assoc":"Mbombela Taxi Association","route":"Mbombela → White River","seats":22,"status":"pending","blocked":false}]');
+let queue=JSON.parse(localStorage.getItem(K+'queue')||'[]'),departed=JSON.parse(localStorage.getItem(K+'dep')||'[]');
+let passengers=JSON.parse(localStorage.getItem(K+'pass')||'[]'),history=JSON.parse(localStorage.getItem(K+'log')||'[]');
+let role='',user='',plate='',myAssoc='',myRoutes=[],currentRoute=routes[0].name,trav=0,frontSeats=15,selSeats=15;
+function save(){[['pins',pins],['active',active],['assocs',associations],['routes',routes],['marshals',marshals],['owners',owners],['drivers',drivers],['queue',queue],['dep',departed],['pass',passengers],['log',history]].forEach(([k,v])=>localStorage.setItem(K+k,JSON.stringify(v)));render()}
+function log(m){history.unshift(new Date().toLocaleTimeString()+' '+m+' by '+user);save()}
+function status(key){let t=active[key];if(!t)return{t:'⚪ Never',c:'#999',on:false};let m=(Date.now()-t)/60000;
+ if(m<5)return{t:'🟢 ACTIVE NOW',c:'green',on:true};if(m<30)return{t:'🟡 Away '+Math.floor(m)+'m',c:'#d97706',on:false};
+ return{t:'🔴 Offline '+Math.floor(m/60)+'h ago',c:'red',on:false}}
+function setRole(r){role=r;['admin','association','marshal','owner','driver'].forEach(x=>document.getElementById('f-'+x).classList.toggle('hidden',x!==r));
+ document.getElementById('roleText').innerText='You are: '+r.toUpperCase()+' • PIN: '+pins[r];document.getElementById('loginError').innerText='';fillSelects()}
+function fillSelects(){let a=associations.map(x=>`<option>${x.name}</option>`).join(''),r=routes.map(x=>`<option>${x.name}</option>`).join('');
+ ['assocSelect','marshalAssoc','ownerAssoc','aMarshalAssoc','aOwnerAssoc','dAssoc'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=a});
+ ['aMarshalRoute','aOwnerRoute','dRoute'].forEach(id=>{let e=document.getElementById(id);if(e)e.innerHTML=r})}
+document.getElementById('driverPlate').oninput=e=>{let p=e.target.value.trim().toUpperCase(),f=drivers.find(d=>d.plate===p);
+ document.getElementById('driverPreview').innerText=f?`✅ ${f.driver} • ${f.assoc} • ${f.route} • ${f.status}`:p.length>3?'❌ Plate not found - ask Marshal to register you':''};
+function login(){let err=document.getElementById('loginError');err.innerText='';
+ if(!role){err.innerText='👆 Tap ADMIN / ASSOC / MARSHAL / OWNER / DRIVER first';return}
+ let pin='';
+ if(role==='admin'){user=document.getElementById('adminName').value.trim()||'Sbu';pin=document.getElementById('adminPin').value.trim();myAssoc='ALL';myRoutes=routes.map(r=>r.name)}
+ if(role==='association'){user=document.getElementById('assocSelect').value;pin=document.getElementById('assocPin').value.trim();myAssoc=user;
+   myRoutes=(associations.find(a=>a.name===user)||associations[0]).routes}
+ if(role==='marshal'){user=document.getElementById('marshalName').value.trim();pin=document.getElementById('marshalPin').value.trim();myAssoc=document.getElementById('marshalAssoc').value;
+   if(!user){err.innerText='Type Marshal name e.g. Joseph';return}
+   let m=marshals.find(x=>x.name.toLowerCase()===user.toLowerCase());
+   if(!m){ // auto-register instead of blocking login
+     marshals.push({name:user,phone:'',assoc:myAssoc,routes:[associations.find(a=>a.name===myAssoc)?.routes[0]||routes[0].name]});m=marshals[marshals.length-1]}
+   myAssoc=m.assoc;myRoutes=m.routes}
+ if(role==='owner'){user=document.getElementById('ownerName').value.trim();pin=document.getElementById('ownerPin').value.trim();myAssoc=document.getElementById('ownerAssoc').value;
+   if(!user){err.innerText='Type Owner name';return}
+   let o=owners.find(x=>x.name.toLowerCase()===user.toLowerCase());
+   if(!o){owners.push({name:user,phone:'',assoc:myAssoc,routes:[associations.find(a=>a.name===myAssoc)?.routes[0]||routes[0].name]});o=owners[owners.length-1]}
+   myAssoc=o.assoc;myRoutes=o.routes}
+ if(role==='driver'){plate=document.getElementById('driverPlate').value.trim().toUpperCase();pin=document.getElementById('driverPin').value.trim();
+   let f=drivers.find(d=>d.plate===plate);
+   if(!f){err.innerText='❌ Plate not registered. Marshal must register '+plate+' first.';return}
+   if(f.status!=='approved'){err.innerText='⏳ Pending approval - Marshal must approve you';return}
+   if(f.blocked){err.innerText='⛔ Blocked';return}
+   user=f.driver;myAssoc=f.assoc;myRoutes=[f.route];frontSeats=f.seats}
+ if(pin!==pins[role]){err.innerText='❌ Wrong PIN. Correct PIN for '+role+' is '+pins[role];return}
+ currentRoute=myRoutes[0]||routes[0].name;
+ active[role+'_'+user.toLowerCase()]=Date.now();if(plate)active['driver_'+plate]=Date.now();
+ document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
+ document.getElementById('welcome').innerText='Hello '+user+' ('+role.toUpperCase()+') 🟢 ACTIVE';
+ document.getElementById('welcomeSub').innerText='Association: '+myAssoc+' • Routes: '+myRoutes.join(', ');
+ if(role==='marshal'||role==='admin')document.getElementById('addBox').classList.remove('hidden');
+ if(role==='driver')document.getElementById('driverView').classList.remove('hidden');
+ save()}
+function pickSeat(n,btn){selSeats=n;btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function setSeats(n,btn){frontSeats=n;document.getElementById('maxSeats').innerText=n;btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()}
+function addAssociation(){let n=newAssocName.value.trim(),r=newRouteName.value.trim();
+ if(!n){alert('Type Association name');return}
+ if(r&&!routes.find(x=>x.name===r))routes.push({name:r,fare:+newRouteFare.value||35});
+ associations.push({name:n,rank:newAssocRank.value,chair:newAssocChair.value,blocked:false,routes:[r||routes[0].name]});
+ fillSelects();log('Registered Association '+n);alert('✅ Association registered: '+n)}
+function addMarshal(){let n=aMarshalName.value.trim();if(!n){alert('Type Marshal name');return}
+ marshals.push({name:n,phone:aMarshalPhone.value,assoc:aMarshalAssoc.value,routes:[aMarshalRoute.value]});
+ log('Registered Marshal '+n);alert('✅ Marshal '+n+' registered under '+aMarshalAssoc.value)}
+function addOwner(){let n=aOwnerName.value.trim();if(!n){alert('Type Owner name');return}
+ owners.push({name:n,phone:aOwnerPhone.value,assoc:aOwnerAssoc.value,routes:[aOwnerRoute.value]});
+ log('Registered Owner '+n);alert('✅ Owner '+n+' registered')}
+function addDriver(){let n=dName.value.trim(),p=dPlate.value.trim().toUpperCase();
+ if(!n||!p){document.getElementById('regMsg').innerText='❌ Need driver name AND plate';return}
+ if(drivers.find(d=>d.plate===p)){document.getElementById('regMsg').innerText='❌ Plate '+p+' already registered';return}
+ let st=(role==='marshal'||role==='admin')?'approved':'pending';
+ drivers.push({driver:n,plate:p,owner:dOwner.value||user,phone:dPhone.value,assoc:dAssoc.value,route:dRoute.value,seats:selSeats,status:st,blocked:false});
+ document.getElementById('regMsg').innerText='✅ '+n+' '+p+' registered - '+st.toUpperCase();
+ log('Registered Driver '+n+' '+p+' '+st)}
+function approve(p){drivers.find(d=>d.plate===p).status='approved';log('Approved '+p)}
+function reject(p){drivers=drivers.filter(d=>d.plate!==p);log('Rejected '+p)}
+function blockDriver(p){let d=drivers.find(x=>x.plate===p);d.blocked=!d.blocked;queue=queue.filter(q=>q.plate!==p);log('Block toggle '+p)}
+function autoFill(){let p=newPlate.value.trim().toUpperCase(),f=drivers.find(d=>d.plate===p);
+ autoFillMsg.innerText=f?`✅ ${f.driver} • ${f.seats} seater • ${f.assoc} • ${f.route} • ${f.status}`:p.length>3?'❌ Not registered':' '}
+function addTaxi(){let p=newPlate.value.trim().toUpperCase(),f=drivers.find(d=>d.plate===p);
+ if(!f)return alert('❌ Not registered');if(f.status!=='approved')return alert('⏳ Pending approval');
+ if(f.route!==currentRoute)return alert('⛔ Wrong route, driver is '+f.route);
+ if(queue.find(q=>q.plate===p))return alert('Already in queue');
+ queue.push({plate:p,driver:f.driver,route:currentRoute,seats:f.seats,assoc:f.assoc});active['driver_'+p]=Date.now();frontSeats=f.seats;log('Added '+p+' to queue')}
+function joinQueue(){let f=drivers.find(d=>d.plate===plate);if(queue.find(q=>q.plate===plate))return alert('Already in queue');
+ queue.push({plate,driver:user,route:currentRoute,seats:f.seats,assoc:f.assoc});log(user+' joined queue')}
+function changeTrav(n){if(role!=='marshal'&&role!=='admin')return alert('Only Marshal can count');
+ trav=Math.max(0,Math.min(frontSeats,trav+n));render()}
+function depart(){let f=queue.find(q=>q.route===currentRoute);if(!f)return alert('No taxi in queue');
+ queue=queue.filter(q=>q!==f);departed.push({...f,travellers:trav,time:new Date().toLocaleTimeString()});
+ log('Departed '+f.plate+' '+trav+'/'+f.seats);trav=0}
+function undo(){let t=departed.pop();if(t)queue.unshift(t);log('Undo depart')}
+function addPassenger(){if(!pName.value.trim())return alert('Passenger name needed');
+ passengers.push({name:pName.value,id:pId.value,phone:pPhone.value,dest:pDest.value,seat:pSeat.value});log('Passenger '+pName.value)}
+function changePin(){if(oldPin.value.trim()!==pins[role])return pinMsg.innerText='❌ Wrong old PIN';
+ if(newPin.value.trim().length!==4)return pinMsg.innerText='❌ New PIN must be 4 digits';
+ if(newPin.value!==newPin2.value)return pinMsg.innerText='❌ PINs do not match';
+ pins[role]=newPin.value.trim();pinMsg.innerText='✅ PIN changed to '+pins[role];log('Changed PIN')}
+function render(){fillSelects();
+ let rt=routes.find(r=>r.name===currentRoute)||routes[0];
+ statQueue.innerText=queue.length;statDeparted.innerText=departed.length;
+ statTrav.innerText=departed.reduce((a,b)=>a+b.travellers,0);
+ statActive.innerText=Object.values(active).filter(t=>Date.now()-t<300000).length;
+ routeSelect.innerHTML=(myRoutes.length?myRoutes:routes.map(r=>r.name)).map(r=>`<option ${r===currentRoute?'selected':''}>${r}</option>`).join('');
+ currentFare.innerText='R'+rt.fare;queueCount.innerText=queue.filter(q=>q.route===currentRoute).length;
+ queueList.innerHTML=queue.filter(q=>q.route===currentRoute).map((q,i)=>`<div class="q ${i==0?'active':''}"><div><b>#${i+1} ${q.plate}</b> ${q.seats} seater<br><span class="muted">${q.driver} • ${q.assoc}</span></div><b>${i==0?'LOADING':i+' ahead'}</b></div>`).join('')||'<p class="muted">Queue empty</p>';
+ let fq=queue.find(q=>q.route===currentRoute);
+ frontTaxi.innerText=fq?fq.plate+' - '+fq.driver+' - '+fq.seats+' SEATER':'No taxi loading';
+ if(fq)frontSeats=fq.seats;travCount.innerText=trav;maxSeats.innerText=frontSeats;
+ fullMsg.innerText=trav>=frontSeats?'✅ FULL '+trav+'/'+frontSeats:trav+' loaded, '+(frontSeats-trav)+' seats left';
+ let myIdx=queue.filter(q=>q.route===currentRoute).findIndex(q=>q.plate===plate);
+ myPos.innerText=myIdx<0?'#-':'#'+(myIdx+1);myWait.innerText=myIdx<0?'Join queue':myIdx==0?'YOUR TURN - LOADING':myIdx+' ahead';
+ driverTravCount.innerText=trav;driverTravMax.innerText=frontSeats;
+ driverProgress.style.width=(frontSeats?trav/frontSeats*100:0)+'%';
+ driverSeatsLeft.innerText=(frontSeats-trav)+' seats left • R'+(trav*rt.fare)+' so far';
+ // Active by association - collapsible per association
+ adminByAssoc.innerHTML=associations.filter(a=>role==='admin'||a.name===myAssoc).map(a=>{
+  let ms=marshals.filter(m=>m.assoc===a.name),os=owners.filter(o=>o.assoc===a.name),ds=drivers.filter(d=>d.assoc===a.name);
+  let on=[...ms.map(m=>status('marshal_'+m.name.toLowerCase()).on),...os.map(o=>status('owner_'+o.name.toLowerCase()).on),...ds.map(d=>status('driver_'+d.plate).on)].filter(Boolean).length;
+  return `<details open><summary>🏢 ${a.name} - 🟢 ${on} active / ${ms.length+os.length+ds.length} members</summary><div class="inside">
+  <p class="muted">${a.rank} • ${a.chair} • Routes: ${a.routes.join(', ')}</p>
+  ${ms.map(m=>{let s=status('marshal_'+m.name.toLowerCase());return `<div class="row"><span>🛑 <b>${m.name}</b> Marshal</span><span style="color:${s.c}">${s.t}</span></div>`}).join('')}
+  ${os.map(o=>{let s=status('owner_'+o.name.toLowerCase());return `<div class="row"><span>🚕 <b>${o.name}</b> Owner</span><span style="color:${s.c}">${s.t}</span></div>`}).join('')}
+  ${ds.map(d=>{let s=status('driver_'+d.plate);return `<div class="row"><span>🧑 <b>${d.plate}</b> ${d.driver}</span><span style="color:${s.c}">${s.t}</span></div>`}).join('')}
+  </div></details>`}).join('');
+ assocList.innerHTML=associations.map(a=>`<div class="row"><span><b>${a.name}</b><br><span class="muted">${a.rank} • ${a.routes.join(', ')}</span></span></div>`).join('');
+ marshalList.innerHTML=marshals.map(m=>`<div class="row"><span>🛑 <b>${m.name}</b><br><span class="muted">${m.assoc} • ${m.routes.join(', ')}</span></span><span style="color:${status('marshal_'+m.name.toLowerCase()).c}">${status('marshal_'+m.name.toLowerCase()).t}</span></div>`).join('');
+ ownerList.innerHTML=owners.map(o=>`<div class="row"><span>🚕 <b>${o.name}</b><br><span class="muted">${o.assoc}</span></span></div>`).join('');
+ pendingList.innerHTML=drivers.filter(d=>d.status==='pending').map(d=>`<div class="row"><span><b>${d.plate}</b> ${d.driver}<br><span class="muted">${d.assoc} • ${d.route}</span></span><span><button onclick="approve('${d.plate}')">✅ Approve</button> <button onclick="reject('${d.plate}')">❌</button></span></div>`).join('')||'<p class="muted">None pending</p>';
+ approvedList.innerHTML=drivers.filter(d=>d.status==='approved').map(d=>`<div class="row"><span><b>${d.plate}</b> ${d.driver} ${d.seats} seater<br><span class="muted">${d.assoc} • ${d.route}</span></span><button onclick="blockDriver('${d.plate}')">${d.blocked?'Unblock':'Block'}</button></div>`).join('');
+ passengerList.innerHTML=passengers.map((p,i)=>`<div class="row"><span>#${i+1} <b>${p.name}</b> ${p.id} ${p.phone} → ${p.dest} Seat ${p.seat}</span></div>`).join('');
+ printArea.innerHTML=`<h3>Manifest ${new Date().toDateString()} - ${currentRoute}</h3>`+departed.map(d=>`<div class="row"><span>${d.time} ${d.plate} ${d.driver}</span><b>${d.travellers} trav • R${d.travellers*rt.fare}</b></div>`).join('');
+ document.getElementById('log').innerHTML=history.map(h=>`<div>${h}</div>`).join('')}
+fillSelects();render();setInterval(()=>{if(role){active[role+'_'+user.toLowerCase()]=Date.now();render()}},3000);
+</script></body></html>
